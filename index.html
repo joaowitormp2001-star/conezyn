@@ -6,7 +6,7 @@
 <title>Conezyn — Cones trufados</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,800&family=Inter:wght@400;600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <!-- Ícone padrão embutido no próprio arquivo: funciona sem nenhum upload.
      Se existir /favicon.png no repositório, ele tem prioridade.
      E se você enviar um ícone pelo painel, ele substitui os dois. -->
@@ -417,6 +417,179 @@
   section{scroll-margin-top:6rem}
   footer{margin-top:4rem;border-top:1px solid rgb(62 39 35 / .08);padding:2rem 0;
     text-align:center;font-size:.75rem;color:rgb(62 39 35 / .5)}
+
+  /* =========================================================
+     MOVIMENTO DA LOJA
+     Tudo aqui é acabamento: sem JavaScript ou com movimento
+     reduzido, a página aparece pronta, sem nada escondido.
+     ========================================================= */
+  :root{--ease:cubic-bezier(.2,.8,.2,1);--caramelo:#8b5a2b}
+  .home{gap:clamp(3.5rem,7vw,5.5rem)!important}
+
+  /* botões: resposta ao toque e leve elevação */
+  .btn{transition:background-color .2s,color .2s,box-shadow .3s var(--ease),transform .3s var(--ease)}
+  .btn:active:not(:disabled){transform:scale(.97)}
+  .btn-primary:hover:not(:disabled){box-shadow:0 10px 22px -12px rgb(62 39 35/.7);transform:translateY(-1px)}
+  .btn .seta{display:inline-block;transition:transform .3s var(--ease)}
+  .btn:hover .seta{transform:translateX(4px)}
+
+  /* cabeçalho ganha sombra ao rolar */
+  header.loja{transition:box-shadow .3s,background-color .3s;view-transition-name:cabecalho}
+  html.rolou header.loja{background:rgb(255 249 242/.96);box-shadow:0 10px 28px -20px rgb(62 39 35/.45)}
+  .cart-btn{transition:background-color .2s,transform .3s var(--ease)}
+  .cart-btn.receber{animation:receber .5s var(--ease)}
+  @keyframes receber{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-8deg)}70%{transform:scale(.94)}100%{transform:scale(1)}}
+  .cart-count.pop{animation:pop .45s var(--ease)}
+  @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+  /* bolinha com a foto do cone que voa até o carrinho */
+  .voo{position:fixed;z-index:90;width:3rem;height:3rem;margin:-1.5rem 0 0 -1.5rem;border-radius:9999px;
+    pointer-events:none;display:grid;place-items:center;font-size:1.3rem;
+    box-shadow:0 10px 24px -8px rgb(62 39 35/.55),0 0 0 3px #fff}
+
+  /* ---------- topo ---------- */
+  .hero{background:
+      radial-gradient(70% 90% at 0% 110%,rgb(200 149 92/.22),transparent 60%),
+      radial-gradient(50% 60% at 100% 0%,rgb(93 64 55/.55),transparent 70%),
+      var(--cacau);
+    padding:clamp(2.5rem,5vw,3.75rem) clamp(1.5rem,4vw,3rem)}
+  @media(max-width:700px){.hero{padding-bottom:15rem}}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.12;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+  .hero h1 em{font-style:italic;font-weight:800;color:var(--casquinha-claro)}
+  .hero .apoio{position:relative;z-index:2;margin-top:1rem;font-size:1.05rem;line-height:1.5;
+    color:rgb(255 249 242/.78);max-width:24rem}
+  .hero .cta{position:relative;z-index:2;margin-top:1.75rem;background:var(--casquinha);color:var(--cacau);
+    font-weight:700;padding:.75rem 1.6rem}
+  .hero .cta:hover{background:var(--casquinha-claro);box-shadow:0 12px 30px -12px rgb(232 199 154/.6);transform:translateY(-2px)}
+  /* palavra por palavra, subindo de trás de uma máscara */
+  .pm{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em .08em;margin-bottom:-.08em}
+  .pm>span{display:inline-block}
+  #app.animar .hero .pm>span{animation:subir-palavra .8s var(--ease) both;animation-delay:calc(.12s + var(--i) * .06s)}
+  @keyframes subir-palavra{from{transform:translateY(105%)}to{transform:none}}
+  #app.animar .hero .entra{animation:surgir .7s var(--ease) both;animation-delay:var(--d,0s)}
+  #app.animar .hero-img{animation:img-entra 1.1s .15s var(--ease) both}
+  @keyframes img-entra{from{opacity:0;transform:translate(10%,12%) rotate(7deg) scale(.92)}to{opacity:1;transform:none}}
+  #app.animar .faixa-canto{animation:faixa-entra .7s .9s var(--ease) both}
+  @keyframes faixa-entra{from{opacity:0;transform:translate(30%,-30%)}to{opacity:1;transform:none}}
+  .faixa{overflow:hidden}
+  .faixa::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;
+    background:linear-gradient(90deg,transparent,rgb(255 255 255/.75),transparent);transform:skewX(-20deg)}
+  #app.animar .faixa::after{animation:brilho 1.1s 1.7s ease-in-out both}
+  @keyframes brilho{from{left:-40%}to{left:120%}}
+
+  /* fatos logo abaixo do topo, fora do bloco */
+  .fatos{display:grid;gap:1rem 1.5rem;margin-top:40px;list-style:none;
+    grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))}
+  @media(min-width:1024px){.fatos{margin-top:56px}}
+  .fato{display:flex;align-items:center;gap:.85rem}
+  .fato-ic{width:2.75rem;height:2.75rem;flex-shrink:0;display:grid;place-items:center;border-radius:9999px;
+    background:var(--chantilly-esc);color:var(--caramelo);transition:transform .4s var(--ease),background-color .3s}
+  .fato:hover .fato-ic{transform:rotate(-10deg) scale(1.08);background:var(--casquinha-claro)}
+  .fato strong{display:block;font-size:.95rem;font-weight:700;line-height:1.25}
+  .fato div span{display:block;font-size:.8rem;color:rgb(62 39 35/.6);margin-top:.1rem}
+
+  /* ---------- cabeçalho de seção, empilhado ---------- */
+  .sec-cab{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}
+  .sec-cab h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:900;line-height:1.08;max-width:60rem;text-wrap:balance}
+  .sec-cab h2 em{font-style:italic;font-weight:800;color:var(--caramelo)}
+  .sec-cab p{font-size:.95rem;color:rgb(62 39 35/.65);max-width:47.5rem}
+  .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--caramelo);
+    display:inline-flex;align-items:center;gap:.5rem}
+  .eyebrow::before{content:"";width:1.4rem;height:2px;border-radius:2px;background:currentColor}
+
+  /* filtros */
+  .chips{margin-top:1.1rem;padding:.25rem .25rem .5rem}
+  .chip{display:inline-flex;align-items:center;gap:.45rem;
+    transition:background-color .25s,color .25s,transform .3s var(--ease),box-shadow .3s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip small{font-size:.72rem;font-weight:700;min-width:1.35rem;height:1.35rem;padding:0 .3rem;border-radius:9999px;
+    display:grid;place-items:center;background:var(--chantilly-esc);color:var(--cacau);transition:inherit}
+  .chip[aria-selected="true"] small{background:var(--casquinha);color:var(--cacau)}
+  .vazio-filtro{grid-column:1/-1;text-align:center;padding:2.5rem 1rem}
+
+  /* ---------- cards do catálogo ---------- */
+  .pcard{transform-style:preserve-3d;
+    transition:transform .45s var(--ease),box-shadow .45s var(--ease),
+      opacity .7s var(--ease) var(--rd,0s),translate .7s var(--ease) var(--rd,0s)}
+  .pcard:hover{transform:perspective(900px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    box-shadow:0 22px 40px -22px rgb(62 39 35/.45)}
+  .pfoto::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 35%,rgb(255 255 255/.28) 50%,transparent 65%);
+    transform:translateX(-110%);transition:transform .9s var(--ease)}
+  .pcard:hover .pfoto::after{transform:translateX(110%)}
+  .pfoto::before{content:"";position:absolute;inset:auto 0 0 0;height:35%;pointer-events:none;z-index:1;
+    background:linear-gradient(transparent,rgb(62 39 35/.18))}
+  .pfoto .tags{z-index:2}
+  .pbody h3{transition:color .2s}
+  .pcard:hover .pbody h3{color:var(--caramelo)}
+  .ultimas{position:absolute;right:.5rem;bottom:.55rem;z-index:2;display:inline-flex;align-items:center;gap:.35rem;
+    background:rgb(255 249 242/.94);color:var(--framboesa);border-radius:9999px;padding:.2rem .6rem;
+    font-size:.68rem;font-weight:700;box-shadow:0 4px 12px -6px rgb(62 39 35/.4)}
+  .ultimas::before{content:"";width:.4rem;height:.4rem;border-radius:9999px;background:currentColor}
+  /* foto em camadas: o cone vem para frente, a grama recua e desfoca */
+  .pfoto-img.camadas,.pcard:hover .pfoto-img.camadas{transform:none}
+  .pf-fundo{position:absolute;inset:-14px;background-size:cover;transform:scale(1.05);
+    transition:transform .8s var(--ease),filter .8s var(--ease)}
+  .pf-cone{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 45%;
+    filter:drop-shadow(0 8px 10px rgb(30 20 10/.28));
+    transition:transform .55s var(--ease),filter .55s var(--ease)}
+  .pcard:hover .pf-fundo{transform:scale(1);filter:blur(5px) brightness(.88) saturate(.9)}
+  .pcard:hover .pf-cone{transform:scale(1.13);filter:drop-shadow(0 20px 18px rgb(30 20 10/.38))}
+  .btn-add.acabou{animation:add-ok .5s var(--ease)}
+  @keyframes add-ok{40%{transform:scale(1.06)}100%{transform:none}}
+  .sabor-card{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .sabor-card:hover{transform:translateY(-5px);box-shadow:0 20px 36px -22px rgb(62 39 35/.45)}
+
+  /* revelar ao rolar: a classe só é posta pelo script, na troca de tela */
+  .rv{opacity:0;translate:0 28px;transition:opacity .7s var(--ease) var(--rd,0s),translate .7s var(--ease) var(--rd,0s)}
+  .rv.in{opacity:1;translate:0 0}
+  #app.animar main .grid > .pcard,
+  #app.animar .rv{animation:none}
+
+  /* ---------- fidelidade ---------- */
+  .fid-chamada{position:relative;overflow:hidden;border-radius:var(--radius);
+    background:linear-gradient(135deg,rgb(232 199 154/.55),rgb(246 234 217/.9));
+    padding:clamp(1.75rem,4vw,2.75rem);display:grid;gap:1.75rem;align-items:center}
+  @media(min-width:860px){.fid-chamada{grid-template-columns:1.1fr .9fr}}
+  .mini-cartao{justify-self:center;width:min(100%,22rem);border-radius:1.1rem;padding:1.25rem 1.25rem 1.4rem;color:#fff;
+    background:linear-gradient(158deg,#5D4A87 0%,#4A3A6E 48%,#332750 100%);
+    box-shadow:0 22px 40px -22px rgba(51,39,80,.8),inset 0 1px 0 rgba(255,255,255,.2);
+    transform:rotate(-3deg);transition:transform .5s var(--ease)}
+  .fid-chamada:hover .mini-cartao{transform:rotate(0) translateY(-4px)}
+  .mini-cartao p{font-family:"Montserrat",system-ui,sans-serif;font-size:.72rem;font-weight:800;
+    letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+  .mini-selos{display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem;margin-top:.9rem}
+  .mini-selo{aspect-ratio:1;border-radius:9999px;display:grid;place-items:center;
+    background:rgba(255,255,255,.14);border:1.5px dashed rgba(255,255,255,.35);color:#4A3A6E}
+  .mini-selo svg{width:58%;height:58%;opacity:0}
+  .mini-selo.on{background:#fff;border-style:solid;border-color:#fff}
+  .mini-selo.on svg{opacity:1}
+  .rv.in .mini-selo.on{animation:carimbar .5s var(--ease) both;animation-delay:calc(.35s + var(--i) * .16s)}
+  @keyframes carimbar{0%{transform:scale(1.7) rotate(-25deg);opacity:0}60%{transform:scale(.9);opacity:1}100%{transform:none}}
+
+  /* ---------- página do sabor ---------- */
+  #app.animar .produto-foto{animation:none}
+  .produto-foto{transition:transform .5s var(--ease)}
+
+  /* ---------- troca de tela ---------- */
+  ::view-transition-old(root){animation:vt-sai .2s ease-in both}
+  ::view-transition-new(root){animation:vt-entra .38s var(--ease) both}
+  ::view-transition-group(foto-sabor){animation-duration:.5s;animation-timing-function:var(--ease)}
+  ::view-transition-old(foto-sabor),::view-transition-new(foto-sabor){height:100%;object-fit:cover}
+  @keyframes vt-sai{to{opacity:0}}
+  @keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
+
+  @media(prefers-reduced-motion:reduce){
+    .rv{opacity:1;translate:none;transition:none}
+    .pcard:hover{transform:none}
+    .pfoto::after{display:none}
+    .pf-fundo,.pcard:hover .pf-fundo,.pcard:hover .pf-cone{transform:none}
+    #app.animar .hero .pm>span,#app.animar .hero .entra,#app.animar .hero-img,
+    #app.animar .faixa-canto,#app.animar .faixa::after,.rv.in .mini-selo.on,
+    .cart-btn.receber,.cart-count.pop,.btn-add.acabou{animation:none}
+    .mini-cartao,.fid-chamada:hover .mini-cartao{transition:none}
+    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  }
 </style>
 </head>
 <body>
@@ -696,6 +869,26 @@ function fundoFoto(p){
     : `background:${p.grad}`;
 }
 function conteudoFoto(p){ return p.img ? "" : p.emoji; }
+// Cone recortado da foto e fundo de grama sem o cone (img/cones), para o card
+// aproximar só o cone. Vale para a versão (?v=) da foto de quando o recorte foi feito:
+// se a foto for trocada no painel, o card volta a usar a foto inteira.
+const RECORTES = {
+  "brigadeiro":"1787869045691", "chococone":"1796902099878", "doce-de-leite":"1789559186111",
+  "ferrero-rocher":"1787930390464", "kinder-bueno":"1787931353249", "kitkat":"1787930413194",
+  "prestigio":"1787931266898", "sonho-de-valsa":"1789404238737",
+};
+function recorteFoto(p){
+  const v = RECORTES[p.slug];
+  return p.img && v && p.img.includes("v=" + v) ? `img/cones/${p.slug}` : null;
+}
+function fotoCard(p){
+  const r = recorteFoto(p);
+  if (!r) return `<div class="pfoto-img" style="${fundoFoto(p)}">${conteudoFoto(p)}</div>`;
+  return `<div class="pfoto-img camadas">
+      <span class="pf-fundo" style="background-image:url('${r}-fundo.webp');background-position:${p.pos}"></span>
+      <img class="pf-cone" src="${r}.webp" alt="" loading="lazy" decoding="async" style="object-position:${p.pos}">
+    </div>`;
+}
 
 function mapearProduto(row, avaliacao){
   const v = VISUAL[row.slug] || VISUAL._padrao;
@@ -1368,6 +1561,7 @@ function badges(p, card=false){
 }
 function nav(view, param){
   param = param ?? null;
+  const de = S.view;
   if (!(S.view===view && S.param===param)) S.hist.push({view:S.view, param:S.param});
   S.view = view; S.param = param;
   if (view==="checkout"){ S.checkout = { local: S.perfil?.setor || "", quando:"agora", hora:"", erro:null, idem:null };
@@ -1377,14 +1571,16 @@ function nav(view, param){
   if (view==="cadastro") S.cad = { etapa:1, tel:"", nome:"", email:"", ficha:null, checando:false };
   S.loginErro = null; S.cadastroErro = null; S.loginAviso = null;
   S.senhaErro = null; S.senhaOk = null;
-  render(); window.scrollTo({top:0});
+  trocarTela(() => { render(); window.scrollTo({top:0, behavior:"instant"}); },
+    view==="produto" ? param : null, de);
 }
 function voltar(){
+  const de = S.view;
   const prev = S.hist.pop();
   if (prev){ S.view = prev.view; S.param = prev.param; }
   else { S.view = "home"; S.param = null; }
   if (S.view==="produto") pqv = 1;
-  render(); window.scrollTo({top:0});
+  trocarTela(() => { render(); window.scrollTo({top:0, behavior:"instant"}); }, null, de);
 }
 function backBtn(estilo=""){
   return `<button class="back-btn" aria-label="Voltar" title="Voltar" style="${estilo}" onclick="voltar()">←</button>`;
@@ -1403,6 +1599,8 @@ function addCart(id, q=1){
   S.qtdCard[id] = 1;              // o contador do card volta ao início
   mostrarCartToast(p, q);
   render();
+  document.querySelector(`#app [data-add="${id}"]`)?.classList.add("acabou");
+  voarParaCarrinho(p);
 }
 function mostrarCartToast(p, q){
   const slot = document.getElementById("cart-toast-slot");
@@ -2134,11 +2332,12 @@ function vFooter(){
 function vCardProduto(p){
   const esg = p.estoque<=0;
   const q = qtdCard(p.id);
-  return `<article class="card pcard ${esg ? "esgotado" : ""}">
-    <div class="pfoto" role="img" aria-label="Foto do cone ${esc(p.nome)}"
+  return `<article class="card pcard ${esg ? "esgotado" : ""}" data-id="${p.id}">
+    <div class="pfoto" role="img" aria-label="Foto do cone ${esc(p.nome)}" data-foto="${p.id}"
          onclick="nav('produto','${p.id}')">
-      <div class="pfoto-img" style="${fundoFoto(p)}">${conteudoFoto(p)}</div>
+      ${fotoCard(p)}
       <div class="tags">${badges(p, true)}</div>
+      ${!esg && p.estoque<=3 ? `<span class="ultimas">${p.estoque===1 ? "Último do dia" : `Últimos ${p.estoque}`}</span>` : ""}
     </div>
     <div class="pbody">
       <div style="display:flex;justify-content:space-between;gap:.5rem;align-items:start">
@@ -2158,12 +2357,132 @@ function vCardProduto(p){
           <button aria-label="Mais um ${esc(p.nome)}" onclick="mudarQtdCard('${p.id}',1)"
             ${q>=p.estoque?"disabled":""}>+</button>
         </div>`}
-        <button class="btn ${esg ? "btn-esgotado" : "btn-primary"}" style="flex:1" ${esg?"disabled":""}
-          onclick="addCart('${p.id}', ${q})">${esg?"Esgotado":"Adicionar"}</button>
+        <button class="btn btn-add ${esg ? "btn-esgotado" : "btn-primary"}" style="flex:1" ${esg?"disabled":""}
+          data-add="${p.id}" onclick="addCart('${p.id}', ${q})">${esg?"Esgotado":"Adicionar"}</button>
       </div>
     </div>
   </article>`;
 }
+/* ---------- Acabamento visual da loja ---------- */
+/* Título do topo palavra por palavra: cada uma sobe de trás de uma máscara. */
+function palavras(texto, inicio = 0){
+  return texto.split(" ").map((w, i) =>
+    `<span class="pm" aria-hidden="true"><span style="--i:${inicio + i}">${esc(w)}</span></span>`).join(" ");
+}
+function iconeCone(){
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 10.4a6.8 6.8 0 0 1 13.6 0z" fill="currentColor" opacity=".7"/>
+    <path d="M6.8 11.6h10.4L12 22.5z" fill="currentColor"/></svg>`;
+}
+function iconeFato(nome){
+  const p = {
+    entrega: '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+    dupla: '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/>',
+    carimbo: '<path d="M5 22h14"/><path d="M19.3 13.7a2.5 2.5 0 0 0-1.8-.7h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.7-.3-1.3-.7-1.8Z"/><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/>',
+    estrela: '<path d="M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.7a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0L6.4 21a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.1-.7a2.1 2.1 0 0 0 1.6-1.2z"/>',
+  }[nome];
+  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+}
+/* Fatos curtos logo abaixo do topo (fora do bloco). */
+function vFatos(){
+  // desconto da dupla: quanto o preço de cada cone cai na compra de dois
+  const descontos = PRODUTOS.filter(p => p.unit > 0 && p.dupla < p.unit)
+    .map(p => Math.floor((p.unit - p.dupla) * 100 / p.unit + 1e-9));
+  const maiorDesc = descontos.length ? Math.max(...descontos) : 0;
+  const descIgual = descontos.every(d => d === maiorDesc);
+  const media = AVALIACOES.length
+    ? (AVALIACOES.reduce((s, a) => s + a.nota, 0) / AVALIACOES.length).toFixed(1).replace(".", ",") : null;
+  const fatos = [
+    ["entrega", "Entrega na sua mesa", "Dentro da empresa"],
+    maiorDesc ? ["dupla", `Dois cones com ${descIgual ? "" : "até "}${maiorDesc}% OFF`, "Vale misturar sabores"] : null,
+    ["carimbo", "Cartão fidelidade", "Um carimbo por cone entregue"],
+    AVALIACOES.length >= MIN_DEPOIMENTOS ? ["estrela", `Nota ${media} de quem provou`, `${AVALIACOES.length} avaliações`] : null,
+  ].filter(Boolean);
+  return `<ul class="fatos" aria-label="Por que pedir">
+    ${fatos.map(([ic, t, sub]) => `<li class="fato"><span class="fato-ic">${iconeFato(ic)}</span>
+      <div><strong>${t}</strong><span>${sub}</span></div></li>`).join("")}
+  </ul>`;
+}
+const movimentoReduzido = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Troca de tela com transição suave. Ao abrir um sabor, a foto do card
+   cresce até virar a foto da página do sabor. */
+function trocarTela(atualizar, fotoId, de){
+  const pode = document.startViewTransition && !movimentoReduzido() && !S.carregando
+    && !String(de || "").startsWith("admin") && !S.view.startsWith("admin");
+  if (!pode){ atualizar(); return; }
+  const origem = fotoId ? document.querySelector(`#app [data-foto="${fotoId}"]`) : null;
+  document.querySelectorAll("#app .produto-foto").forEach(el => el.style.viewTransitionName = "");
+  if (origem) origem.style.viewTransitionName = "foto-sabor";
+  let destino = null;
+  const t = document.startViewTransition(() => {
+    atualizar();
+    destino = origem && document.querySelector("#app .produto-foto");
+    if (destino) destino.style.viewTransitionName = "foto-sabor";
+  });
+  t.finished.finally(() => { if (destino) destino.style.viewTransitionName = ""; });
+}
+
+/* Depois de cada desenho: contador do carrinho e revelar ao rolar. */
+function efeitosDaTela(mudou){
+  const cones = precificar().cones;
+  if (efeitosDaTela.cones != null && cones > efeitosDaTela.cones)
+    document.querySelector("header.loja .cart-count")?.classList.add("pop");
+  efeitosDaTela.cones = cones;
+  if (!mudou || !("IntersectionObserver" in window) || movimentoReduzido()) return;
+  efeitosDaTela.io?.disconnect();
+  const io = new IntersectionObserver(entradas => entradas.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -6% 0px", threshold: .1 });
+  efeitosDaTela.io = io;
+  const marcar = (lista, passo, colunas = 99) => lista.forEach((el, i) => {
+    el.style.setProperty("--rd", `${(i % colunas) * passo}s`);
+    el.classList.add("rv"); io.observe(el);
+  });
+  const grade = document.querySelector("#catalogo .grid");
+  const colunas = grade ? getComputedStyle(grade).gridTemplateColumns.split(" ").length : 1;
+  marcar(document.querySelectorAll("#catalogo .grid > .pcard"), .09, colunas);
+  marcar(document.querySelectorAll("#app .fatos > li"), .08);
+  marcar(document.querySelectorAll("#app main section:not(.hero) .sec-cab, #app .rv-alvo, #app .dep-carousel"), 0);
+}
+
+/* A bolinha com a foto do cone voa do botão até o carrinho. */
+let ultimoToque = null;
+document.addEventListener("pointerdown", e => { ultimoToque = { x: e.clientX, y: e.clientY, t: Date.now() }; },
+  { capture: true, passive: true });
+function voarParaCarrinho(p){
+  const cart = document.querySelector("header.loja .cart-btn");
+  if (!cart) return;
+  const sacudir = () => { cart.classList.remove("receber"); void cart.offsetWidth; cart.classList.add("receber"); };
+  const ini = ultimoToque && Date.now() - ultimoToque.t < 1500 ? ultimoToque : null;
+  ultimoToque = null;
+  if (!ini || movimentoReduzido() || !Element.prototype.animate){ sacudir(); return; }
+  const r = cart.getBoundingClientRect();
+  const dx = r.left + r.width / 2 - ini.x, dy = r.top + r.height / 2 - ini.y;
+  const el = document.createElement("div");
+  el.className = "voo"; el.setAttribute("aria-hidden", "true");
+  el.style.cssText = `${fundoFoto(p)};left:${ini.x}px;top:${ini.y}px`;
+  el.textContent = conteudoFoto(p);
+  document.body.appendChild(el);
+  el.animate([
+    { transform: "translate(0,0) scale(.5)", opacity: 0 },
+    { transform: `translate(${dx * .3}px,${dy * .3 - 110}px) scale(1.15)`, opacity: 1, offset: .38 },
+    { transform: `translate(${dx}px,${dy}px) scale(.3)`, opacity: .85 },
+  ], { duration: 780, easing: "cubic-bezier(.5,0,.25,1)" }).onfinish = () => { el.remove(); sacudir(); };
+}
+
+/* Inclinação dos cards do catálogo acompanha o mouse. */
+document.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse" || !e.target.closest) return;
+  const card = e.target.closest(".pcard");
+  if (card){
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width) - .5) * 6}deg`);
+    card.style.setProperty("--rx", `${(.5 - ((e.clientY - r.top) / r.height)) * 5}deg`);
+  }
+}, { passive: true });
+addEventListener("scroll", () => document.documentElement.classList.toggle("rolou", scrollY > 8), { passive: true });
+
 function vHome(){
   const disponiveis = PRODUTOS.filter(p=>p.estoque>0);
   // uma vitrine só: disponíveis primeiro, esgotados no fim
@@ -2173,7 +2492,8 @@ function vHome(){
   const conesRestantes = PRODUTOS.reduce((s,p)=>s+p.estoque,0);
   const tagEstoque = conesRestantes===0 ? "Estoque esgotado por hoje"
     : conesRestantes===1 ? "Resta 1 cone hoje" : `Restam ${conesRestantes} cones hoje`;
-  return `${vHeader()}<main class="wrap" style="padding-top:1.5rem;display:flex;flex-direction:column;gap:3rem">
+  return `${vHeader()}<main class="wrap home" style="padding-top:1.5rem;display:flex;flex-direction:column;gap:3rem">
+    <div>
     <section class="hero">
       ${temDescontoPrimeira() ? `<div class="faixa-canto" aria-label="10% de desconto no primeiro pedido pelo site">
         <span class="faixa">
@@ -2184,41 +2504,47 @@ function vHome(){
       ${MARCA.hero
         ? `<img class="hero-img" src="${MARCA.hero}" alt="" aria-hidden="true">`
         : `<span class="big" aria-hidden>🍦</span>`}
-      <p class="carimbo" style="position:relative;z-index:2;display:inline-block;padding:.25rem .75rem;font-size:.7rem;font-weight:700;
+      <p class="carimbo entra" style="--d:.05s;position:relative;z-index:2;display:inline-block;padding:.25rem .75rem;font-size:.7rem;font-weight:700;
         letter-spacing:.12em;text-transform:uppercase;color:var(--casquinha-claro)">${tagEstoque}</p>
-      <h1 class="display" style="position:relative;z-index:2;font-size:clamp(2.4rem,6vw,3.8rem);max-width:34rem;
-        line-height:1.05;text-wrap:balance">
-        Cones trufados, entregues na sua mesa</h1>
-      <p style="position:relative;z-index:2;margin-top:.75rem;font-size:.875rem;
-        color:rgb(255 249 242/.7);max-width:22rem">
-        Leve dois cones e pague menos.</p>
-
-
-      <a href="#catalogo" class="btn" style="position:relative;z-index:2;margin-top:1.5rem;
-        background:var(--casquinha);color:var(--cacau);font-weight:700">Ver os sabores</a>
+      <h1 class="display" aria-label="Cones trufados, entregues na sua mesa"
+        style="position:relative;z-index:2;font-size:clamp(2.4rem,6vw,3.9rem);max-width:34rem;line-height:1.05">
+        ${palavras("Cones trufados,", 0)} <em>${palavras("entregues na\u00a0sua\u00a0mesa", 2)}</em></h1>
+      <p class="apoio entra" style="--d:.55s">Leve dois cones e pague menos. Vale misturar sabores.</p>
+      <a href="#catalogo" class="btn cta entra" style="--d:.7s">Ver os sabores <span class="seta" aria-hidden="true">→</span></a>
     </section>
+    ${vFatos()}
+    </div>
 
     <section id="catalogo" aria-labelledby="t-disp" class="scroll-mt">
-      <div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.75rem">
-        <h2 id="t-disp" class="display" style="font-size:1.5rem;font-weight:900">
-          ${disponiveis.length === 0 ? "Nossos sabores"
-            : disponiveis.length === 1 ? "Sabor disponível"
-            : "Sabores disponíveis"}</h2>
-        <div class="chips" role="tablist" aria-label="Filtrar por categoria">
-          ${[["todos","Todos"],["classico","Clássicos"],["premium","Premium"]].map(([id,l])=>
-            `<button class="chip" role="tab" aria-selected="${S.filtro===id}"
-              onclick="S.filtro='${id}';render()">${l}</button>`).join("")}
-        </div>
+      <div class="sec-cab">
+        <span class="eyebrow">Cardápio de hoje</span>
+        <h2 id="t-disp" class="display">
+          ${disponiveis.length === 0 ? "Nossos <em>sabores</em>"
+            : disponiveis.length === 1 ? "Sabor <em>disponível</em>"
+            : "Sabores <em>disponíveis</em>"}</h2>
+        <p>${disponiveis.length === 0
+          ? "Tudo esgotado por hoje. Volte amanhã que tem mais."
+          : "Escolha seus favoritos. Na compra de dois, vale misturar sabores."}</p>
       </div>
-      ${disponiveis.length === 0 ? `<p class="muted" style="margin-top:.5rem;font-size:.875rem">
-        Tudo esgotado por hoje — volte amanhã que tem mais.</p>` : ""}
-      <div class="grid c2 c3" style="margin-top:1rem">
-        ${vitrine.map(vCardProduto).join("")}
+      <div class="chips" role="tablist" aria-label="Filtrar por categoria">
+        ${[["todos","Todos"],["classico","Clássicos"],["premium","Premium"]].map(([id,l])=>{
+          const n = id==="todos" ? PRODUTOS.length : PRODUTOS.filter(p=>p.cat===id).length;
+          return `<button class="chip" role="tab" aria-selected="${S.filtro===id}"
+            onclick="S.filtro='${id}';render()">${l} <small aria-hidden="true">${n}</small></button>`;}).join("")}
+      </div>
+      <div class="grid c2 c3" style="margin-top:1.25rem">
+        ${vitrine.length ? vitrine.map(vCardProduto).join("") : `<div class="vazio-filtro card">
+          <p class="display" style="font-size:1.15rem;font-weight:700">Nenhum sabor nesta categoria hoje</p>
+          <button class="btn btn-ghost" style="margin-top:1rem" onclick="S.filtro='todos';render()">Ver todos os sabores</button>
+        </div>`}
       </div>
     </section>
 
     ${AVALIACOES.length>=MIN_DEPOIMENTOS ? `<section aria-labelledby="t-av">
-      <h2 id="t-av" class="display" style="font-size:1.5rem;font-weight:900">Quem já provou</h2>
+      <div class="sec-cab">
+        <span class="eyebrow">Avaliações</span>
+        <h2 id="t-av" class="display">Quem já <em>provou</em></h2>
+      </div>
       <div class="dep-carousel" style="margin-top:.5rem">
         <div class="dep-track">
           ${[...AVALIACOES, ...AVALIACOES].map(a=>`<figure class="card dep-card">
@@ -2234,21 +2560,28 @@ function vHome(){
       </div>
     </section>` : ""}
 
-    <section style="background:rgb(232 199 154/.4);border-radius:var(--radius);padding:1.5rem" aria-labelledby="t-fid">
-      <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center">
-        <div>
-          <h2 id="t-fid" class="display" style="font-size:1.5rem;font-weight:900">Cartão fidelidade</h2>
-          <p class="muted" style="margin-top:.25rem;font-size:.875rem;max-width:26rem">
-            Cada cone entregue vale um carimbo. Complete o cartão e ganhe a recompensa da casa.</p>
+    <section class="fid-chamada" aria-labelledby="t-fid">
+      <div class="sec-cab">
+        <span class="eyebrow">Cartão fidelidade</span>
+        <h2 id="t-fid" class="display">Cada cone vale <em>um carimbo</em></h2>
+        <p>Cada cone entregue conta. Complete o cartão e ganhe a recompensa da casa.</p>
+        <button class="btn btn-primary" style="margin-top:.9rem" onclick="nav('fidelidade')">
+          Ver meu cartão <span class="seta" aria-hidden="true">→</span></button>
+      </div>
+      <div class="mini-cartao rv-alvo" aria-hidden="true">
+        <p>Cartão Conezyn</p>
+        <div class="mini-selos">
+          ${[0,1,2,3,4].map(i=>`<span class="mini-selo ${i<3?"on":""}" style="--i:${i}">${iconeCone()}</span>`).join("")}
         </div>
-        <button class="btn btn-primary" onclick="nav('fidelidade')">Ver meu cartão</button>
       </div>
     </section>
 
     <section class="card" style="padding:1.5rem" aria-labelledby="t-sug">
-      <h2 id="t-sug" class="display" style="font-size:1.5rem;font-weight:900">Tem alguma sugestão?</h2>
-      <p class="muted" style="margin-top:.25rem;font-size:.875rem">
-        Quer ver um novo sabor, combinação ou melhoria por aqui? Conta aí!</p>
+      <div class="sec-cab">
+        <span class="eyebrow">Sua ideia</span>
+        <h2 id="t-sug" class="display">Tem alguma <em>sugestão?</em></h2>
+        <p>Quer ver um novo sabor, combinação ou melhoria por aqui? Conta aí!</p>
+      </div>
       ${S.sugestaoOk
         ? `<p class="ok" role="status" style="margin-top:1rem">Sugestão enviada. Obrigado por ajudar a melhorar a casa! 💚</p>`
         : `<div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem">
@@ -2276,7 +2609,7 @@ function vProduto(){
   const avs = AVALIACOES.filter(a=>a.pid===p.id);
   return `${vHeader()}<main class="wrap" style="padding-top:1.5rem">
     <div class="grid c2" style="gap:2rem">
-      <div class="card" style="aspect-ratio:4/3;max-height:20rem;align-self:start;display:grid;place-items:center;font-size:5.5rem;
+      <div class="card produto-foto" style="aspect-ratio:4/3;max-height:20rem;align-self:start;display:grid;place-items:center;font-size:5.5rem;
         ${fundoFoto(p)}" role="img" aria-label="Foto do cone ${esc(p.nome)}">${conteudoFoto(p)}</div>
       <div style="display:flex;flex-direction:column;gap:1rem">
         <div style="display:flex;gap:.4rem;flex-wrap:wrap">${badges(p)}</div>
@@ -2328,7 +2661,7 @@ function vProduto(){
         ${PRODUTOS.filter(x=>x.id!==p.id).map(x=>{
           const xEsg = x.estoque<=0;
           return `<article class="card sabor-card ${xEsg ? "esgotado" : ""}">
-          <div class="sabor-foto" role="img" aria-label="Foto do cone ${esc(x.nome)}"
+          <div class="sabor-foto" role="img" aria-label="Foto do cone ${esc(x.nome)}" data-foto="${x.id}"
             onclick="nav('produto','${x.id}')">
             <div class="sabor-foto-img" style="${fundoFoto(x)}">${conteudoFoto(x)}</div>
             <div style="position:absolute;top:.4rem;left:.4rem;display:flex;gap:.25rem;flex-wrap:wrap">
@@ -3203,7 +3536,27 @@ function vLogin(bloqueio){
 function vCadastro(){
   const c = S.cad;
   const corpo =
-    c.etapa === 1 ? `
+    c.etapa === 1 && c.existe ? `
+      <p class="ok" role="status">Você já possui uma conta com este WhatsApp.</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.9rem;
+        padding:.65rem .9rem;border-radius:.75rem;background:var(--chantilly-esc)">
+        <span style="font-weight:700">${esc(mascaraTelefone(c.tel))}</span>
+        <button style="font-size:.8rem;font-weight:600;color:rgb(62 39 35/.65);text-decoration:underline"
+          onclick="trocarNumeroCadastro()">Trocar número</button>
+      </div>
+      <input type="hidden" autocomplete="username" value="${esc(c.tel)}">
+      <div style="margin-top:.9rem"><label class="label" for="r-entrar-senha">Senha</label>
+        ${campoSenha("r-entrar-senha", `autocomplete="current-password" onkeydown="if(event.key==='Enter')entrarPeloCadastro()"`)}</div>
+      ${S.cadastroErro?`<p class="alerta" role="alert" style="margin-top:.75rem">${esc(S.cadastroErro)}</p>`:""}
+      ${c.pedidoSenha?`<p class="ok" role="status" style="margin-top:.75rem">
+        Pedido enviado. Você vai receber uma nova senha pelo WhatsApp.</p>`:""}
+      <button class="btn btn-primary" style="width:100%;margin-top:1rem" ${S.ocupado?"disabled":""}
+        onclick="entrarPeloCadastro()">${S.ocupado ? "Entrando..." : "Entrar"}</button>
+      ${c.pedidoSenha ? "" : `<button style="display:block;margin:.85rem auto 0;font-size:.8rem;font-weight:600;
+        color:rgb(62 39 35/.6);text-decoration:underline" ${c.enviandoSenha?"disabled":""}
+        onclick="pedirSenhaPeloCadastro()">${c.enviandoSenha ? "Enviando pedido..." : "Esqueci minha senha"}</button>`}`
+
+  : c.etapa === 1 ? `
       <label class="label" for="r-tel">Qual o seu WhatsApp?
         ${dica("É com ele que você entra no site. Se já é cliente, a gente te reconhece por ele.")}</label>
       <input id="r-tel" class="field" type="tel" inputmode="tel" autocomplete="tel"
@@ -3248,20 +3601,59 @@ function vCadastro(){
         onclick="fazerCadastro()">${S.ocupado ? "Criando conta..." : "Criar conta"}</button>`;
 
   return vAuthShell(`<div class="card" style="padding:1.5rem">
-    ${trilha(c.etapa)}
+    ${c.existe ? "" : trilha(c.etapa)}
     <h1 class="display" style="font-size:1.4rem;font-weight:900;margin-bottom:.9rem">
-      ${c.etapa === 1 ? "Criar conta"
+      ${c.existe ? "Que bom te ver de novo"
+      : c.etapa === 1 ? "Criar conta"
       : c.etapa === 2 ? "Confirme quem é você"
       : c.etapa === 3 ? "Seu nome"
       : "Quase lá"}</h1>
     ${corpo}
     ${c.etapa > 1 ? `<button style="display:block;margin:1rem auto 0;font-size:.8rem;font-weight:600;
       color:rgb(62 39 35/.6);text-decoration:underline" onclick="voltarEtapa()">Voltar</button>` : ""}
-    <p style="margin-top:1.1rem;text-align:center;font-size:.875rem" class="muted">
+    ${c.existe ? "" : `<p style="margin-top:1.1rem;text-align:center;font-size:.875rem" class="muted">
       Já tem conta?
       <button style="font-weight:700;color:var(--cacau);text-decoration:underline"
-        onclick="nav('login')">Entrar</button></p>
+        onclick="nav('login')">Entrar</button></p>`}
   </div>`);
+}
+function trocarNumeroCadastro(){
+  const c = S.cad;
+  c.existe = false; c.pedidoSenha = false; c.enviandoSenha = false;
+  S.cadastroErro = null;
+  render();
+  document.getElementById("r-tel")?.focus();
+}
+/* Telefone já cadastrado: entra direto pela tela de cadastro. */
+async function entrarPeloCadastro(){
+  if (S.ocupado) return;
+  const c = S.cad;
+  const senha = document.getElementById("r-entrar-senha").value;
+  if (!senha){ S.cadastroErro = "Informe a senha."; return render(); }
+  S.ocupado = true; S.cadastroErro = null; render();
+  const { error } = await sb.auth.signInWithPassword({ email: emailApelido(c.tel), password: senha });
+  S.ocupado = false;
+  if (error){ S.cadastroErro = erroAmigavel(error); return render(); }
+  S.cad = { etapa:1, tel:"", nome:"", email:"", ficha:null, checando:false };
+  await concluirEntrada();
+}
+/* Esqueci a senha: o pedido vai para a fila do painel, que avisa o administrador. */
+async function pedirSenhaPeloCadastro(){
+  const c = S.cad;
+  if (c.pedidoSenha || c.enviandoSenha) return;
+  c.enviandoSenha = true; S.cadastroErro = null; render();
+  const { data, error } = await sb.rpc("solicitar_redefinicao_senha", { p_telefone: c.tel });
+  c.enviandoSenha = false;
+  if (error) S.cadastroErro = erroAmigavel(error);
+  else if (data !== true) S.cadastroErro = "Não encontramos conta com este WhatsApp. Confira o número.";
+  else c.pedidoSenha = true;
+  render();
+}
+async function concluirEntrada(){
+  await carregarPerfil();
+  await confirmarAdmin();
+  await Promise.all([carregarPedidos(), carregarFidelidade(), carregarPedidosAntigos(), carregarAvisos()]);
+  const v = S.voltarPara || "home"; S.voltarPara = null; nav(v);
 }
 
 /* Etapa 1 — procura o WhatsApp na lista que o administrador cadastrou. */
@@ -3281,8 +3673,11 @@ async function etapaTelefone(){
   c.checando = false;
 
   if (uso && uso.data === true){
-    S.cadastroErro = "Este WhatsApp já pertence a uma conta. Use a opção Entrar, ou cadastre outro número.";
-    return render();
+    // já tem conta: a própria tela vira o login, com a senha logo abaixo
+    c.existe = true; c.pedidoSenha = false;
+    render();
+    document.getElementById("r-entrar-senha")?.focus();
+    return;
   }
 
   const { data, error } = pre;
@@ -3338,10 +3733,7 @@ async function fazerLogin(){
   });
   S.ocupado = false;
   if (error){ S.loginErro = erroAmigavel(error); return render(); }
-  await carregarPerfil();
-  await confirmarAdmin();
-  await Promise.all([carregarPedidos(), carregarFidelidade(), carregarPedidosAntigos(), carregarAvisos()]);
-  const v = S.voltarPara || "home"; S.voltarPara = null; nav(v);
+  await concluirEntrada();
 }
 
 /* Sem e-mail, a redefinição é combinada por WhatsApp: o pedido entra
@@ -3359,7 +3751,7 @@ async function recuperarSenha(){
 
   S.loginErro = null;
   S.loginAviso = data === true
-    ? "Pedido registrado! Em breve entramos em contato pelo seu WhatsApp para redefinir a senha."
+    ? "Pedido enviado. Você vai receber uma nova senha pelo WhatsApp."
     : "Não encontramos conta com este WhatsApp. Confira o número ou crie uma conta.";
   render();
 }
@@ -3889,7 +4281,8 @@ function vAdminHeader(){
       <button ${S.adminTab==="dash"?'aria-current="page"':""} onclick="S.adminTab='dash';render()">Dashboard</button>
       <button ${S.adminTab==="pedidos"?'aria-current="page"':""} onclick="S.adminTab='pedidos';render()">Pedidos</button>
       <button ${S.adminTab==="produtos"?'aria-current="page"':""} onclick="abrirAdmin('produtos')">Produtos</button>
-      <button ${S.adminTab==="clientes"?'aria-current="page"':""} onclick="abrirAdmin('clientes')">Clientes</button>
+      <button ${S.adminTab==="clientes"?'aria-current="page"':""} onclick="abrirAdmin('clientes')">
+        Clientes${S.admin.senhas.length?` <span title="Pedidos de nova senha" style="background:var(--framboesa);color:#fff;border-radius:9999px;padding:0 .4rem;font-size:.7rem">🔑 ${S.admin.senhas.length}</span>`:""}</button>
       <button ${S.adminTab==="avaliacoes"?'aria-current="page"':""} onclick="abrirAdmin('avaliacoes')">
         Avaliações${pendentesAvaliacao()>0?` <span style="background:var(--framboesa);color:#fff;border-radius:9999px;padding:0 .4rem;font-size:.7rem">${pendentesAvaliacao()}</span>`:""}</button>
       <button ${S.adminTab==="sugestoes"?'aria-current="page"':""} onclick="abrirAdmin('sugestoes')">
@@ -5649,6 +6042,64 @@ function ligarTempoReal(){
         { event: "UPDATE", schema: "public", table: "orders" },
         async () => { await carregarPedidos(); render(); })
     .subscribe();
+}
+
+/* Pedidos de nova senha: chegam em tempo real e, como reserva,
+   a fila é conferida a cada minuto enquanto um administrador está logado. */
+let vigiaSenhas = null;
+function vigiarPedidosSenha(){
+  if (vigiaSenhas || !S.perfil?.admin) return;
+  vigiaSenhas = { ids: null };
+  sb.channel("senhas-admin")
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "pedidos_senha" },
+        () => checarPedidosSenha())
+    .subscribe();
+  setInterval(checarPedidosSenha, 60000);
+  checarPedidosSenha();
+}
+async function checarPedidosSenha(){
+  if (!S.perfil?.admin || !vigiaSenhas) return;
+  const { data, error } = await sb.from("pedidos_senha").select("*")
+    .is("atendido_em", null).order("criado_em");
+  if (error || !data) return;
+  const antes = vigiaSenhas.ids;
+  const mudou = data.map(p => p.id).join() !== S.admin.senhas.map(p => p.id).join();
+  vigiaSenhas.ids = new Set(data.map(p => p.id));
+  S.admin.senhas = data;
+  // ao entrar, avisa o que já estava esperando; depois, só os novos
+  const novos = antes ? data.filter(p => !antes.has(p.id)) : data;
+  if (novos.length) notificarPedidoSenha(novos[novos.length - 1], antes ? novos.length : data.length);
+  if (mudou && S.view === "admin") render();
+}
+function notificarPedidoSenha(p, qtd){
+  const quem = `${p.nome || "Cliente"} · ${mascaraTelefone(p.telefone || "")}`;
+  notificarNativo({
+    titulo: qtd > 1 ? `${qtd} pedidos de nova senha` : "Pedido de nova senha",
+    corpo: qtd > 1 ? `O mais recente: ${quem}` : `${quem} esqueceu a senha.`,
+    tag: "senha-" + p.id,
+    aoClicar: verPedidosSenha,
+  });
+  const slot = document.getElementById("toast-slot");
+  slot.innerHTML = `
+    <div class="toast" role="status">
+      <p class="display" style="font-weight:900">🔑 ${qtd > 1 ? `${qtd} pedidos de nova senha` : "Pedido de nova senha"}</p>
+      <p style="font-size:.875rem;color:rgb(255 249 242/.8);margin-top:.25rem">${esc(quem)}</p>
+      <div style="display:flex;gap:.5rem;margin-top:.75rem">
+        <button class="btn" style="background:var(--casquinha);color:var(--cacau);font-weight:700"
+          onclick="verPedidosSenha()">Ver ${qtd > 1 ? "pedidos" : "pedido"}</button>
+        <button class="btn" style="color:rgb(255 249 242/.7)"
+          onclick="document.getElementById('toast-slot').innerHTML=''">Fechar</button>
+      </div>
+    </div>`;
+  clearTimeout(notificarPedidoSenha.t);
+  notificarPedidoSenha.t = setTimeout(() => { slot.innerHTML = ""; }, 20000);
+}
+async function verPedidosSenha(){
+  document.getElementById("toast-slot").innerHTML = "";
+  S.admin.subClientes = "ativos";
+  if (S.view !== "admin") nav("admin");
+  await abrirAdmin("clientes");
+  document.getElementById("senhas")?.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 /* ============================================================
@@ -7656,7 +8107,9 @@ function vAdminClientes(){
           <span class="muted" style="font-size:.72rem">
             ${new Date(p.criado_em).toLocaleDateString("pt-BR")}</span>
           <a class="btn btn-ghost" style="min-height:1.9rem;padding:.15rem .7rem;font-size:.72rem"
-            href="https://wa.me/55${esc(digitos(p.telefone || ""))}" target="_blank" rel="noopener">
+            href="https://wa.me/55${esc(digitos(p.telefone || ""))}?text=${encodeURIComponent(
+              `Olá, ${(p.nome || "").split(" ")[0] || "tudo bem"}! Aqui é da Conezyn. Recebemos seu pedido de nova senha. Sua nova senha é: `)}"
+            target="_blank" rel="noopener">
             Chamar no WhatsApp</a>
           <button class="btn btn-primary" style="min-height:1.9rem;padding:.15rem .7rem;font-size:.72rem"
             onclick="atenderPedidoSenha('${p.id}')">Resolvido</button>
@@ -7974,7 +8427,7 @@ function render(){
   }
   pararAnimacaoCarregamento();
   if (S.erroBanco)  { document.getElementById("app").innerHTML = vErroBanco();  return; }
-  if (S.perfil?.admin) ligarTempoReal();
+  if (S.perfil?.admin){ ligarTempoReal(); vigiarPedidosSenha(); }
   if (S.perfil?.admin && S.view === "admin" && !S.admin.carregado) carregarAdmin().then(render);
   const views = { home:vHome, produto:vProduto, carrinho:vCarrinho, checkout:vCheckout,
     confirmado:vConfirmado, login:()=>vLogin(false), cadastro:vCadastro, conta:vConta,
@@ -8005,6 +8458,7 @@ function render(){
     setTimeout(atualizarSetasCartoes, 60);
   }
   atualizarBotaoAdmin();
+  efeitosDaTela(mudouDeTela);
 }
 iniciar();
 </script>
