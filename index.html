@@ -669,21 +669,13 @@
     background:linear-gradient(135deg,rgb(232 199 154/.55),rgb(246 234 217/.9));
     padding:clamp(1.75rem,4vw,2.75rem);display:grid;gap:1.75rem;align-items:center}
   @media(min-width:860px){.fid-chamada{grid-template-columns:1.1fr .9fr}}
-  .mini-cartao{justify-self:center;width:min(100%,22rem);border-radius:1.1rem;padding:1.25rem 1.25rem 1.4rem;color:#fff;
-    background:linear-gradient(158deg,#5D4A87 0%,#4A3A6E 48%,#332750 100%);
-    box-shadow:0 22px 40px -22px rgba(51,39,80,.8),inset 0 1px 0 rgba(255,255,255,.2);
+  .mini-cartao{justify-self:center;width:min(100%,27rem);
     transform:rotate(-3deg);transition:transform .5s var(--ease)}
+  .mini-cartao .fid{box-shadow:0 22px 40px -22px rgba(51,39,80,.8),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 60px rgba(0,0,0,.14)}
   .fid-chamada:hover .mini-cartao{transform:rotate(0) translateY(-4px)}
-  .mini-cartao p{font-family:"Montserrat",system-ui,sans-serif;font-size:.72rem;font-weight:800;
-    letter-spacing:.1em;text-transform:uppercase;opacity:.85}
-  .mini-selos{display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem;margin-top:.9rem}
-  .mini-selo{aspect-ratio:1;border-radius:9999px;display:grid;place-items:center;
-    background:rgba(255,255,255,.14);border:1.5px dashed rgba(255,255,255,.35);color:#4A3A6E}
-  .mini-selo svg{width:58%;height:58%;opacity:0}
-  .mini-selo.on{background:#fff;border-style:solid;border-color:#fff}
-  .mini-selo.on svg{opacity:1}
-  .rv.in .mini-selo.on{animation:carimbar .5s var(--ease) both;animation-delay:calc(.35s + var(--i) * .16s)}
-  @keyframes carimbar{0%{transform:scale(1.7) rotate(-25deg);opacity:0}60%{transform:scale(.9);opacity:1}100%{transform:none}}
+  .mini-cartao .fid-selo.on svg{opacity:0}
+  .rv.in .fid-selo.on svg{animation:carimbar .5s var(--ease) both;animation-delay:calc(.35s + var(--i) * .16s)}
+  @keyframes carimbar{0%{transform:scale(1.7) rotate(-25deg);opacity:0}60%{transform:scale(.9);opacity:1}100%{transform:none;opacity:1}}
 
   /* ---------- página do sabor ---------- */
   #app.animar .produto-foto{animation:none}
@@ -703,9 +695,10 @@
     .pfoto::after{display:none}
     .pf-fundo,.pcard:hover .pf-fundo,.pcard:hover .pf-cone{transform:none}
     #app.animar .hero .pm>span,#app.animar .hero .entra,#app.animar .hero-img,
-    #app.animar .faixa-canto,#app.animar .faixa::after,.rv.in .mini-selo.on,
+    #app.animar .faixa-canto,#app.animar .faixa::after,.rv.in .fid-selo.on svg,
     .cart-btn.receber,.cart-count.pop,.btn-add.acabou{animation:none}
     .mini-cartao,.fid-chamada:hover .mini-cartao{transition:none}
+    .mini-cartao .fid-selo.on svg{opacity:1}
     ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   }
 </style>
@@ -2705,12 +2698,7 @@ function vHome(){
         <button class="btn btn-primary" style="margin-top:.9rem" onclick="nav('fidelidade')">
           Ver meu cartão <span class="seta" aria-hidden="true">→</span></button>
       </div>
-      <div class="mini-cartao rv-alvo" aria-hidden="true">
-        <p>Cartão Conezyn</p>
-        <div class="mini-selos">
-          ${[0,1,2,3,4].map(i=>`<span class="mini-selo ${i<3?"on":""}" style="--i:${i}">${iconeCone()}</span>`).join("")}
-        </div>
-      </div>
+      <div class="mini-cartao rv-alvo" aria-hidden="true">${cartaoDaChamada()}</div>
     </section>
 
     <section class="card" style="padding:1.5rem" aria-labelledby="t-sug">
@@ -4391,7 +4379,7 @@ function cartaoFidelidade(cheios, nome, indiceCartao = 0, genero = null){
     const duplo = ehMarca && nv.duplo && ultimo;
 
     return marcado
-      ? `<span class="fid-selo">${svgCone({ recheio: nv.selo, casquinha: nv.selo, marca, duplo })}</span>`
+      ? `<span class="fid-selo on" style="--i:${i}">${svgCone({ recheio: nv.selo, casquinha: nv.selo, marca, duplo })}</span>`
       : `<span class="fid-selo">${ehMarca ? svgCone({ marca, duplo }) : ""}</span>`;
   }).join("");
 
@@ -4417,6 +4405,15 @@ function cartaoFidelidade(cheios, nome, indiceCartao = 0, genero = null){
     <div class="fid-grade" style="grid-template-columns:repeat(${colunas},minmax(0,1fr))">${selos}</div>
 
   </div>`;
+}
+
+/* cartão da chamada da home: o mesmo do cliente; com login, mostra o progresso real */
+function cartaoDaChamada(){
+  if (!S.perfil) return cartaoFidelidade(3, "Seu nome", 0);
+  const prog = progressoCartoes(carimbos().total);
+  const i = prog.passouDoFim ? NIVEIS.length - 1 : prog.completos;
+  const cheios = prog.passouDoFim ? NIVEIS[i].meta : prog.noAtual;
+  return cartaoFidelidade(cheios, S.perfil.nome, i, S.perfil.genero);
 }
 
 function vFidelidade(){
