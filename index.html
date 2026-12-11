@@ -227,8 +227,13 @@
   .av-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
   .av-card{width:min(100%,19rem);padding:1.15rem;display:flex;flex-direction:column}
   .modal-overlay{position:fixed;inset:0;z-index:80;background:rgb(62 39 35/.45);
-    display:grid;place-items:center;padding:1rem;animation:ov-in .15s ease-out}
+    display:grid;place-items:center;padding:1rem}
+  .modal-overlay.entra{animation:ov-in .22s ease-out}
+  .modal-overlay.entra .modal{animation:modal-in .32s var(--ease) both}
+  .modal-overlay.sai{animation:ov-in .2s ease-in reverse both}
+  .modal-overlay.sai .modal{animation:modal-in .2s ease-in reverse both}
   @keyframes ov-in{from{opacity:0}to{opacity:1}}
+  @keyframes modal-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
   .modal{width:100%;max-width:26rem;max-height:82dvh;overflow-y:auto;padding:1.5rem}
   .rating-btn{display:inline-flex;align-items:center;gap:.35rem;border-radius:.5rem;text-align:left}
   .rating-btn:hover{text-decoration:underline}
@@ -537,6 +542,41 @@
   .pcard:hover .pf-cone{transform:scale(1.13);filter:drop-shadow(0 20px 18px rgb(30 20 10/.38))}
   .btn-add.acabou{animation:add-ok .5s var(--ease)}
 
+  /* ---------- painel: gaveta do editor de pedido ---------- */
+  html.trava-rolagem{overflow:hidden}
+  .gaveta-wrap{position:fixed;inset:0;z-index:70;background:rgb(62 39 35/.32);display:flex;justify-content:flex-end}
+  .gaveta{width:min(36rem,100%);height:100%;background:var(--chantilly);display:flex;flex-direction:column;
+    box-shadow:-24px 0 48px -24px rgb(62 39 35/.45)}
+  .gaveta-cab{display:flex;justify-content:space-between;align-items:center;gap:.75rem;
+    padding:1rem 1.25rem;border-bottom:1px solid rgb(62 39 35/.1);background:#fff}
+  .gaveta-cab h2{font-size:1.2rem;font-weight:900;line-height:1.2}
+  .gaveta-acoes{display:flex;align-items:center;gap:.4rem;flex-shrink:0}
+  .gaveta-corpo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1rem 1.25rem 2rem}
+  .gaveta-corpo > .card{background:transparent !important;box-shadow:none;border:0;padding:0 !important;margin:0 !important}
+  .gaveta-corpo > .card > p:first-child{display:none}
+  .gaveta-wrap.entra{animation:fundo-in .3s ease-out}
+  .gaveta-wrap.entra .gaveta{animation:gaveta-in .38s var(--ease) both}
+  .gaveta-wrap.sai{animation:fundo-in .24s ease-in reverse both}
+  @keyframes fundo-in{from{background-color:transparent}}
+  .gaveta-wrap.sai .gaveta{animation:gaveta-in .24s ease-in reverse both}
+  @keyframes gaveta-in{from{transform:translateX(100%)}to{transform:none}}
+
+  /* ---------- painel: movimento ---------- */
+  .ped-corpo.entra{animation:abrir-linha .3s var(--ease) both}
+  @keyframes abrir-linha{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  #app.animar .ped-lista > .ped-linha{animation:surgir .4s var(--ease) both;animation-delay:calc(.08s + var(--i,0) * .035s)}
+  .ped-btn,.chip,.btn{transition:transform .15s var(--ease),background .15s,border-color .15s,color .15s}
+  .ped-btn:active,.btn:active,.chip:active{transform:scale(.96)}
+  .ped-abrir{transition:background .2s}
+  .ped-abrir:hover .ped-nome{color:var(--caramelo)}
+  .ped-status{transition:background-color .3s,color .3s}
+  .stepper span{display:inline-block}
+  @media(prefers-reduced-motion:reduce){
+    .gaveta-wrap.entra,.gaveta-wrap.entra .gaveta,.modal-overlay.entra,.modal-overlay.entra .modal,
+    .ped-corpo.entra,#app.animar .ped-lista > .ped-linha{animation:none}
+    .ped-btn:active,.btn:active,.chip:active{transform:none}
+  }
+
   /* ---------- painel: listas em linhas ---------- */
   .cli-abrir{grid-template-columns:auto minmax(0,1fr) auto}
   .cli-abrir .ped-nome{display:flex;align-items:center;gap:.3rem}
@@ -674,6 +714,7 @@
 <div id="app"></div>
 <div id="toast-slot"></div>
 <div id="cart-toast-slot"></div>
+<div id="gaveta-slot"></div>
 <div id="modal-slot"></div>
 <div id="aviso-slot"></div>
 <datalist id="sabores-lista"></datalist>
@@ -1920,8 +1961,26 @@ function desenharModalAvaliacoes(pid){
       </div>
     </div>`;
 }
-function fecharModal(){ document.getElementById("modal-slot").innerHTML = ""; }
-document.addEventListener("keydown", e => { if (e.key==="Escape") fecharModal(); });
+function fecharModal(){
+  const slot = document.getElementById("modal-slot");
+  animarSaida(slot.querySelector(".modal-overlay"), "sai", 200);
+  slot.innerHTML = "";
+}
+(() => {
+  const slot = document.getElementById("modal-slot");
+  if (!slot) return;
+  let aberto = false;
+  new MutationObserver(() => {
+    const ov = slot.querySelector(".modal-overlay");
+    if (ov && !aberto) ov.classList.add("entra");
+    aberto = !!ov;
+  }).observe(slot, { childList: true });
+})();
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (document.querySelector("#modal-slot .modal-overlay")) fecharModal();
+  else if (document.querySelector("#gaveta-slot .gaveta-wrap")) fecharEditor();
+});
 
 /* ============================================================
    NOTIFICAÇÕES NATIVAS DO SISTEMA (prompt, seção 16.B)
@@ -2983,7 +3042,7 @@ function notaEmCanvas(d){
   const alturaItens = d.itens.length * 26;
   const alturaDesc  = d.descontos.length * 24;
   const temQr = d.total > 0;
-  const A = 150 + alturaItens + alturaDesc + 90 + (temQr ? 198 : 0);
+  const A = 150 + alturaItens + alturaDesc + 90 + (temQr ? 326 : 0);
 
   const c = document.createElement("canvas");
   c.width = L * esc2; c.height = A * esc2;
@@ -3039,26 +3098,38 @@ function notaEmCanvas(d){
   g.textAlign = "center";
 
   if (temQr){
-    y += 30;
+    // chave Pix em destaque, para quem paga digitando
+    y += 26;
+    const bx = 28, bw = L - 56, bh = 72;
+    g.fillStyle = "#3E2723";
+    caminhoArredondado(g, bx, y, bw, bh, 14); g.fill();
+    g.fillStyle = "#E8C79A";
+    g.font = "800 11px Inter, system-ui, sans-serif";
+    g.textAlign = "left";
+    textoEspacado(g, "PIX  ·  CELULAR", L / 2 - larguraEspacada(g, "PIX  ·  CELULAR", 1.6) / 2, y + 24, 1.6);
+    g.fillStyle = "#FFF9F2";
+    g.font = "900 27px Montserrat, system-ui, sans-serif";
+    g.textAlign = "center";
+    g.fillText(PIX.escrita, L / 2, y + 56);
+    y += bh + 26;
+
     try {
       const qr = qrcode(0, "M");
       qr.addData(payloadPix({ valorCentavos: d.total, txid: "CONEZYN" }));
       qr.make();
       const n = qr.getModuleCount();
-      const lado = 170, cel = lado / n, x0 = (L - lado) / 2;
+      const lado = 150, cel = lado / n, x0 = (L - lado) / 2;
       g.fillStyle = "#fff"; g.fillRect(x0 - 10, y - 10, lado + 20, lado + 20);
       g.fillStyle = "#3E2723";
       for (let r = 0; r < n; r++)
         for (let col = 0; col < n; col++)
           if (qr.isDark(r, col)) g.fillRect(x0 + col * cel, y + r * cel, cel + .5, cel + .5);
-      y += lado + 28;
+      y += lado + 30;
     } catch { y += 20; }
-    g.fillStyle = "#3E2723";
-    g.font = "700 14px Inter, system-ui, sans-serif";
-    g.fillText("Pix  " + PIX.escrita, L / 2, y);
     g.fillStyle = "rgba(62,39,35,.6)";
     g.font = "400 12px Inter, system-ui, sans-serif";
-    g.fillText("o QR Code já vem com o valor preenchido", L / 2, y + 20);
+    g.textAlign = "center";
+    g.fillText("ou escaneie: o QR Code já vem com o valor", L / 2, y);
   }
   return c;
 }
@@ -4868,7 +4939,7 @@ function abrirNovoPedido(){
 
 function editarPedidoFicha(id){
   const chave = "ficha:" + id;
-  if (S.admin.pedidoEditando === chave){ S.admin.pedidoEditando = null; return render(); }
+  if (S.admin.pedidoEditando === chave) return fecharEditor();
   const c = S.admin.compras.find(x => x.id === id);
   if (!c) return;
   const f = S.admin.fichas.find(x => x.id === c.pre_cliente_id);
@@ -4894,12 +4965,7 @@ function editarPedidoFicha(id){
   render();
 }
 
-function fecharFormPedido(){
-  S.admin.novoPedido = false;
-  S.admin.pedidoEditando = null;
-  S.admin.formPedido = null;
-  render();
-}
+function fecharFormPedido(){ fecharEditor(); }
 
 /* Lê o que está digitado antes de redesenhar. */
 function lerFormPedido(){
@@ -4992,6 +5058,8 @@ function mudarBrinde(delta){
   const total = f.linhas.reduce((n, l) => n + (l.qtd || 0), 0);
   f.conesBrinde = Math.min(Math.max((f.conesBrinde || 0) + delta, 0), total);
   f.brindeManual = true;
+  const campo = document.getElementById("fp-cbrinde");
+  if (campo) campo.value = f.conesBrinde;
   sugerirValorPedido();
 }
 
@@ -5164,7 +5232,9 @@ async function salvarFormPedido(){
     }
   }
 
-  fecharFormPedido();
+  const eraNovo = !f.id;
+  fecharEditor();
+  avisoRapido(eraNovo ? "Pedido criado" : "Pedido salvo");
   await carregarAdmin();
   render();
 }
@@ -5379,9 +5449,7 @@ async function excluirPedidoSite(id){
 
 async function editarPedidoSite(id){
   const chave = "site:" + id;
-  if (S.admin.pedidoEditando === chave){
-    S.admin.pedidoEditando = null; S.admin.formSite = null; return render();
-  }
+  if (S.admin.pedidoEditando === chave) return fecharEditor();
   const p = S.pedidos.find(x => x.id === id);
   if (!p) return;
 
@@ -5422,8 +5490,7 @@ async function salvarPedidoSite(){
     p_forma: pega("fs-forma"),
   });
   if (error){ avisarErro(error, "salvar o pedido"); return; }
-  S.admin.pedidoEditando = null;
-  S.admin.formSite = null;
+  fecharEditor();
   await Promise.all([carregarAdmin(), carregarPedidos()]);
   render();
 }
@@ -5495,13 +5562,13 @@ function vFormularioPedidoSite(p){
     </div>
 
     <label style="font-size:.72rem;font-weight:600;display:block;margin-top:.9rem">Observação
-      <textarea id="fs-obs" class="field" rows="2" placeholder="Anote o que quiser sobre este pedido"
+      <textarea id="fs-obs" class="field" rows="2"
         style="display:block;margin-top:.15rem;width:100%;resize:vertical;font-family:inherit"
         >${esc(f.observacao || "")}</textarea></label>
 
     <div style="display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap">
       <button class="btn btn-primary" onclick="salvarPedidoSite('${p.id}')">Salvar alterações</button>
-      <button class="btn btn-ghost" onclick="editarPedidoSite('${p.id}')">Cancelar</button>
+      <button class="btn btn-ghost" onclick="fecharEditor()">Cancelar</button>
     </div>
   </div>`;
 }
@@ -5621,8 +5688,8 @@ async function salvarPedidoSite(pedidoId){
   });
   if (error){ avisarErro(error, "salvar o pedido"); return; }
 
-  S.admin.pedidoEditando = null;
-  S.admin.formSite = null;
+  fecharEditor();
+  avisoRapido("Pedido salvo");
   await Promise.all([carregarAdmin(), carregarPedidos()]);
   render();
 }
@@ -5869,6 +5936,7 @@ function resumoSabores(p){
 
 function alternarPedido(chave){
   S.admin.pedidoAberto = S.admin.pedidoAberto === chave ? null : chave;
+  S.admin.animarAbertura = S.admin.pedidoAberto;
   render();
 }
 
@@ -5877,7 +5945,7 @@ function alternarPedido(chave){
 function vCardPedido(p){
   const chave = `${p.tipo}:${p.id}`;
   const editando = S.admin.pedidoEditando === chave;
-  const aberto = !editando && S.admin.pedidoAberto === chave;
+  const aberto = S.admin.pedidoAberto === chave;
   const alvoCartao = cartaoDoPedido(p);
   const quando = p.entrega ? String(p.entrega).slice(0, 10) + "T12:00" : p.quando;
   const dt = quando ? new Date(quando) : null;
@@ -5918,7 +5986,7 @@ function vCardPedido(p){
       </div>
     </div>
 
-    ${aberto ? `<div class="ped-corpo">
+    ${aberto ? `<div class="ped-corpo ${S.admin.animarAbertura === chave ? "entra" : ""}">
       ${info ? `<p class="ped-info">${info}</p>` : ""}
       ${vDetalhePedido(p)}
       ${p.presente ? `<p class="ped-nota-extra">🎁 Presente para ${esc(p.destinatario || "")}</p>` : ""}
@@ -5930,7 +5998,6 @@ function vCardPedido(p){
       </div>
     </div>` : ""}
 
-    ${editando ? `<div class="ped-corpo">${p.tipo === "site" ? vFormularioPedidoSite(p) : vFormularioPedido(p)}</div>` : ""}
   </article>`;
 }
 
@@ -6021,8 +6088,6 @@ function vAdminPedidos(){
       </div>
     </section>
 
-    ${S.admin.novoPedido ? vFormularioPedido() : ""}
-
     <div class="chips" role="tablist" aria-label="Filtrar pedidos">
       ${abas.map(([id, rot, n]) => `<button class="chip" role="tab" aria-selected="${aba === id}"
         onclick="S.adminFiltro='${id}';render()">${rot} <small>${n}</small></button>`).join("")}
@@ -6030,7 +6095,8 @@ function vAdminPedidos(){
 
     ${filtrada.length === 0
       ? `<p class="muted" style="font-size:.875rem;text-align:center;padding:2rem 0">Nenhum pedido aqui.</p>`
-      : `<div class="ped-lista card">${filtrada.map(vCardPedido).join("")}</div>`}
+      : `<div class="ped-lista card">${filtrada.map((p, i) =>
+          vCardPedido(p).replace("<article ", `<article style="--i:${Math.min(i, 12)}" `)).join("")}</div>`}
   </div>`;
 }
 /* ---------- Render ---------- */
@@ -7531,6 +7597,7 @@ async function excluirCompraFicha(id){
 function abrirFicha(id){ alternarCliente("f:" + id); }
 function alternarCliente(chave){
   S.admin.clienteAberto = S.admin.clienteAberto === chave ? null : chave;
+  S.admin.animarAbertura = S.admin.clienteAberto;
   S.admin.clienteEditando = null; S.admin.fichaEditando = null;
   render();
 }
@@ -7962,7 +8029,7 @@ function vLinhaCliente(it){
         <button class="ped-btn" onclick="${it.tipo === "conta" ? `verCartaoCliente('${it.id}')` : `verCartaoFicha('${it.id}')`}">Cartão</button>
       </div>
     </div>
-    ${aberto ? `<div class="ped-corpo cli-corpo">
+    ${aberto ? `<div class="ped-corpo cli-corpo ${S.admin.animarAbertura === it.chave ? "entra" : ""}">
       ${it.tipo === "conta" ? vDetalheConta(it.dados) : vDetalheFicha(it.dados)}</div>` : ""}
   </article>`;
 }
@@ -8130,8 +8197,8 @@ function vAdminClientes(){
 
       ${lista.length === 0
         ? `<p class="muted" style="font-size:.875rem;text-align:center;padding:2rem 0">Ninguém por aqui ainda.</p>`
-        : `<div class="ped-lista card">${lista.map(it => {
-            const html = vLinhaCliente(it);
+        : `<div class="ped-lista card">${lista.map((it, i) => {
+            const html = vLinhaCliente(it).replace("<article ", `<article style="--i:${Math.min(i, 12)}" `);
             return t && !semAcentoMin([it.nome, ...it.apelidos, it.tel || "", it.setor || ""].join(" ")).includes(t)
               ? html.replace("<article ", "<article hidden ") : html;
           }).join("")}</div>`}
@@ -8208,8 +8275,86 @@ function render(){
     carrossel.onscroll = atualizarSetasCartoes;
     setTimeout(atualizarSetasCartoes, 60);
   }
+  desenharGaveta();
   atualizarBotaoAdmin();
   efeitosDaTela(mudouDeTela);
+  S.admin.animarAbertura = null;
+}
+
+/* A gaveta lateral do editor de pedido. Fica fora do #app para não
+   piscar a cada redesenho; a rolagem é mantida entre um e outro. */
+function desenharGaveta(){
+  const slot = document.getElementById("gaveta-slot");
+  if (!slot) return;
+  const antes = slot.querySelector(".gaveta-corpo");
+  const rolagem = antes ? antes.scrollTop : 0;
+  slot.innerHTML = S.view === "admin" && Seguranca.ehAdmin() ? vGavetaPedido() : "";
+  const corpo = slot.querySelector(".gaveta-corpo");
+  document.documentElement.classList.toggle("trava-rolagem", !!corpo);
+  if (!corpo) return;
+  if (antes){ corpo.scrollTop = rolagem; return; }
+  slot.firstElementChild.classList.add("entra");
+  if (S.admin.novoPedido) setTimeout(() => document.getElementById("fp-cliente")?.focus({ preventScroll: true }), 280);
+}
+
+/* Fechar com saída animada: uma cópia da gaveta desliza para fora
+   enquanto a tela de verdade já foi redesenhada sem ela. */
+function animarSaida(el, classe = "sai", ms = 240){
+  if (!el || movimentoReduzido()) return;
+  const copia = el.cloneNode(true);
+  copia.classList.remove("entra");
+  copia.classList.add(classe);
+  copia.style.pointerEvents = "none";
+  copia.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
+  document.body.appendChild(copia);
+  setTimeout(() => copia.remove(), ms);
+}
+
+function fecharEditor(){
+  animarSaida(document.querySelector("#gaveta-slot .gaveta-wrap"));
+  S.admin.novoPedido = false;
+  S.admin.pedidoEditando = null;
+  S.admin.formPedido = null;
+  S.admin.formSite = null;
+  render();
+}
+
+function vGavetaPedido(){
+  const chave = S.admin.pedidoEditando;
+  if (!S.admin.novoPedido && !chave) return "";
+  let p = null, corpo, titulo = "Novo pedido", sub = "", cartao = "";
+  if (chave){
+    const [tipo, id] = chave.split(":");
+    p = pedidoUnificado(tipo, id);
+    if (!p) return "";
+    titulo = p.numero ? "Pedido #" + p.numero : "Editar pedido";
+    sub = p.cliente;
+    corpo = tipo === "site" ? vFormularioPedidoSite(p) : vFormularioPedido(p);
+    if (cartaoDoPedido(p)) cartao = `verCartaoDoPedido('${p.tipo}','${p.id}')`;
+  } else {
+    corpo = vFormularioPedido();
+    const ref = S.admin.formPedido?.clienteRef;
+    if (ref){
+      const [t, i] = ref.split(":");
+      cartao = t === "conta" ? `verCartaoCliente('${i}')` : `verCartaoFicha('${i}')`;
+    }
+  }
+  return `<div class="gaveta-wrap" onclick="if(event.target===this)fecharEditor()">
+    <aside class="gaveta" role="dialog" aria-modal="true" aria-labelledby="gaveta-tit">
+      <header class="gaveta-cab">
+        <div style="min-width:0">
+          <h2 id="gaveta-tit" class="display">${titulo}</h2>
+          ${sub ? `<p class="muted" style="font-size:.82rem">${esc(sub)}</p>` : ""}
+        </div>
+        <div class="gaveta-acoes">
+          ${cartao ? `<button class="ped-btn" onclick="${cartao}">Cartão</button>` : ""}
+          ${p ? `<button class="ped-btn" onclick="verNotaPedido('${p.tipo}','${p.id}')">Nota</button>` : ""}
+          <button class="back-btn" style="box-shadow:none" aria-label="Fechar" onclick="fecharEditor()">✕</button>
+        </div>
+      </header>
+      <div class="gaveta-corpo">${corpo}</div>
+    </aside>
+  </div>`;
 }
 iniciar();
 </script>
