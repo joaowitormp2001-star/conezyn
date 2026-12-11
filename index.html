@@ -536,6 +536,84 @@
   .pcard:hover .pf-fundo{transform:scale(1);filter:blur(5px) brightness(.88) saturate(.9)}
   .pcard:hover .pf-cone{transform:scale(1.13);filter:drop-shadow(0 20px 18px rgb(30 20 10/.38))}
   .btn-add.acabou{animation:add-ok .5s var(--ease)}
+
+  /* ---------- painel: listas em linhas ---------- */
+  .cli-abrir{grid-template-columns:auto minmax(0,1fr) auto}
+  .cli-abrir .ped-nome{display:flex;align-items:center;gap:.3rem}
+  .cli-n{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .cli-abrir .tag-cli{margin-left:0;flex-shrink:0}
+  .cli-abrir .avatar,.cli-abrir > span:first-child{flex-shrink:0}
+  .tag-cli{display:inline-block;vertical-align:1px;margin-left:.3rem;padding:.05rem .45rem;border-radius:9999px;
+    font-size:.62rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+  .tag-cli.conta{background:var(--cacau);color:#fff}
+  .tag-cli.ficha{background:var(--casquinha-claro);color:var(--cacau)}
+  .tag-cli.alerta{background:rgb(190 30 70/.12);color:var(--framboesa);text-transform:none}
+  .cli-cartao{display:flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:700;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cli-barra{width:3.5rem;height:.35rem;border-radius:9999px;background:rgb(62 39 35/.1);overflow:hidden}
+  .cli-barra span{display:block;height:100%;background:var(--caramelo);border-radius:inherit}
+  .cli-corpo{padding-left:4.4rem}
+  .form-linha{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}
+  .form-linha label{flex:1;min-width:9rem;font-size:.72rem;font-weight:600;display:flex;flex-direction:column;gap:.15rem}
+  .form-linha .field{padding:.45rem .65rem}
+  .alerta-adm{padding:.9rem 1rem;border-left:4px solid}
+  .alerta-adm ul{list-style:none;margin-top:.6rem;display:flex;flex-direction:column;gap:.35rem}
+  .alerta-adm li{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;background:var(--chantilly);
+    border-radius:.5rem;padding:.4rem .6rem;font-size:.8rem}
+  .cartao-editor{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin-top:1rem;padding:.75rem .9rem;
+    border-radius:.75rem;background:var(--chantilly)}
+  .cartao-passo{display:flex;flex-direction:column;gap:.25rem}
+  .cartao-passo .stepper{background:#fff}
+  @media(max-width:720px){ .cli-corpo{padding-left:.9rem} .cli-barra{display:none} }
+  .brinde-ctl{display:flex;flex-direction:column;gap:.2rem;color:rgb(62 39 35/.6)}
+  .brinde-ctl.on{color:#B4590F}
+  .brinde-ctl .stepper{background:#fff}
+  .brinde-auto{display:inline-block;margin-left:.25rem;padding:.05rem .45rem;border-radius:9999px;
+    background:#EB791C;color:#fff;font-size:.62rem;letter-spacing:.02em;text-transform:none}
+  .rotulo{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgb(62 39 35/.55)}
+  .ped-resumo{padding:1rem 1.1rem;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center}
+  .ped-lista{padding:0;overflow:visible}
+  .ped-linha + .ped-linha{border-top:1px solid rgb(62 39 35/.08)}
+  .ped-linha.aberta{background:rgb(246 234 217/.35)}
+  .ped-topo{display:flex;align-items:center;gap:.6rem;padding:.55rem .9rem}
+  .ped-abrir{flex:1;min-width:0;display:grid;grid-template-columns:3rem minmax(0,1fr) auto;align-items:center;
+    gap:.75rem;text-align:left;padding:.3rem 0;border-radius:.5rem;cursor:pointer}
+  .ped-abrir:focus-visible{outline:2px solid var(--caramelo);outline-offset:2px}
+  .ped-data{font-size:.78rem;font-weight:700;color:rgb(62 39 35/.55);font-variant-numeric:tabular-nums}
+  .ped-quem{display:flex;flex-direction:column;min-width:0}
+  .ped-nome{font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ped-meta{font-size:.76rem;color:rgb(62 39 35/.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ped-valor{font-weight:800;font-size:.95rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ped-valor.brinde{color:#B4590F;font-size:.82rem}
+  .ped-status{appearance:none;-webkit-appearance:none;border:0;cursor:pointer;min-height:2rem;
+    padding:.3rem 1.7rem .3rem .75rem;font-family:inherit;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='currentColor' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%233E2723'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right .65rem center}
+  .ped-status option{background:#fff;color:var(--cacau)}
+  .ped-status.st-Entregue,.ped-status.st-Pagamento_concluído,.ped-status.st-Cancelado{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff'/%3E%3C/svg%3E")}
+  .ped-acoes,.ped-rodape{display:flex;gap:.35rem;flex-wrap:wrap}
+  .ped-btn{min-height:2.25rem;padding:.25rem .8rem;border-radius:9999px;border:1px solid rgb(62 39 35/.16);
+    background:#fff;font-size:.76rem;font-weight:700;color:var(--cacau);transition:background .15s,border-color .15s}
+  .ped-btn:hover{background:var(--chantilly);border-color:rgb(62 39 35/.3)}
+  .ped-btn[aria-pressed="true"]{background:var(--cacau);color:#fff;border-color:var(--cacau)}
+  .ped-btn.perigo{color:var(--framboesa);border-color:rgb(190 30 70/.3)}
+  .ped-btn.perigo:hover{background:var(--framboesa);color:#fff}
+  .ped-corpo{padding:0 .9rem .9rem 4.65rem}
+  .ped-info{font-size:.76rem;color:rgb(62 39 35/.6)}
+  .ped-nota-extra{font-size:.8rem;margin-top:.5rem;padding:.45rem .65rem;background:var(--chantilly);border-radius:.5rem}
+  .ped-rodape{margin-top:.75rem;justify-content:flex-end}
+  .ped-corpo > .card{margin-top:0}
+  @media(max-width:720px){
+    .ped-topo{flex-wrap:wrap;row-gap:.35rem}
+    .ped-abrir{flex-basis:100%;grid-template-columns:2.6rem minmax(0,1fr) auto}
+    .ped-status{margin-left:0;font-size:.7rem;padding-left:.6rem;padding-right:1.5rem}
+    .ped-acoes{margin-left:auto}
+    .ped-btn{padding:.25rem .7rem}
+    .ped-corpo{padding-left:.9rem}
+    .ped-topo:has(.cli-abrir){flex-wrap:nowrap}
+    .cli-abrir{flex-basis:auto}
+  }
   @keyframes add-ok{40%{transform:scale(1.06)}100%{transform:none}}
   .sabor-card{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
   .sabor-card:hover{transform:translateY(-5px);box-shadow:0 20px 36px -22px rgb(62 39 35/.45)}
@@ -1071,9 +1149,10 @@ async function confirmarAdmin(){
 function atualizarBotaoAdmin(){
   const slot = document.getElementById("switch-slot");
   if (!slot) return;
-  if (!Seguranca.ehAdmin()){ slot.innerHTML = ""; return; }
+  // no painel, o "Ver loja" do cabeçalho já faz esse papel
+  if (!Seguranca.ehAdmin() || S.view === "admin"){ slot.innerHTML = ""; return; }
   slot.innerHTML = `<button class="btn btn-primary switch" id="switch-btn" onclick="toggleAdmin()">
-    ${S.view === "admin" ? "← Ver loja" : "Painel admin"}</button>`;
+    Painel admin</button>`;
 }
 
 async function carregarPerfil(){
@@ -3006,41 +3085,110 @@ function textoDaNota(d){
   return linhas.join("\n");
 }
 
-async function compartilharNota(tipo, id){
-  const p = pedidosUnificados().find(x => x.tipo === tipo && x.id === id);
-  if (!p){ alert("Pedido não encontrado."); return; }
+/* Com a imagem junto, o texto leva só o que a imagem não resolve:
+   o Pix copia e cola, que precisa ser texto. Repetir os itens no texto
+   fazia a nota chegar duplicada no WhatsApp. */
+function textoCurtoDaNota(d){
+  return d.total > 0
+    ? `Pix copia e cola:\n${payloadPix({ valorCentavos: d.total, txid: "CONEZYN" })}`
+    : "";
+}
 
-  const d = dadosDaNota(p);
-  const texto = textoDaNota(d);
-  const tel = digitos(p.telefone || p.cliente?.tel || "");
-  const canvas = notaEmCanvas(d);
+function avisoRapido(texto){
+  const slot = document.getElementById("toast-slot");
+  if (!slot) return;
+  slot.innerHTML = `<div class="toast" role="status"><p style="font-weight:700">${esc(texto)}</p></div>`;
+  clearTimeout(avisoRapido.t);
+  avisoRapido.t = setTimeout(() => { slot.innerHTML = ""; }, 3500);
+}
 
+async function copiarImagemBlob(blob){
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    return true;
+  } catch { return false; }
+}
+
+/* Celular: compartilhamento do sistema, imagem com o texto curto.
+   Computador: a imagem vai para a área de transferência e o WhatsApp
+   abre com o texto curto; basta colar a imagem na conversa. */
+async function enviarImagemWhatsApp({ canvas, nomeArq, textoCurto, textoCompleto, telefone }){
   const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
-  const arquivo = blob
-    ? new File([blob], `nota-${semAcentoMin(d.cliente || "pedido").replace(/\s+/g, "-")}.png`,
-               { type: "image/png" })
-    : null;
+  const arquivo = blob ? new File([blob], nomeArq, { type: "image/png" }) : null;
+  const celular = matchMedia("(pointer:coarse)").matches;
 
-  // Celular: manda imagem e texto juntos pelo compartilhamento do sistema
-  if (arquivo && navigator.canShare?.({ files: [arquivo] })){
+  if (celular && arquivo && navigator.canShare?.({ files: [arquivo] })){
     try {
-      await navigator.share({ files: [arquivo], text: texto });
+      await navigator.share(textoCurto ? { files: [arquivo], text: textoCurto } : { files: [arquivo] });
       return;
-    } catch (e){
-      if (e?.name === "AbortError") return;   // a pessoa fechou: não insistir
-    }
+    } catch (e){ if (e?.name === "AbortError") return; }
   }
 
-  // Computador: baixa a imagem e abre o WhatsApp com o texto pronto
-  if (blob){
+  let comImagem = false;
+  if (blob && await copiarImagemBlob(blob)){
+    comImagem = true;
+    avisoRapido("Imagem copiada");
+  } else if (blob){
     const a = document.createElement("a");
-    a.download = arquivo.name;
+    a.download = nomeArq;
     a.href = URL.createObjectURL(blob);
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    comImagem = true;
   }
-  const destino = tel ? `https://wa.me/55${tel}?text=` : "https://wa.me/?text=";
-  window.open(destino + encodeURIComponent(texto), "_blank");
+  const texto = comImagem ? textoCurto : textoCompleto;
+  const tel = digitos(telefone || "");
+  const base = tel ? `https://wa.me/55${tel}` : "https://wa.me/";
+  window.open(texto ? `${base}?text=${encodeURIComponent(texto)}` : base, "_blank");
+}
+
+function pedidoUnificado(tipo, id){
+  return pedidosUnificados().find(x => x.tipo === tipo && x.id === id) || null;
+}
+
+async function compartilharNota(tipo, id){
+  const p = pedidoUnificado(tipo, id);
+  if (!p){ alert("Pedido não encontrado."); return; }
+  const d = dadosDaNota(p);
+  await enviarImagemWhatsApp({
+    canvas: notaEmCanvas(d),
+    nomeArq: `nota-${semAcentoMin(d.cliente || "pedido").replace(/\s+/g, "-")}.png`,
+    textoCurto: textoCurtoDaNota(d), textoCompleto: textoDaNota(d),
+    telefone: p.telefone || "",
+  });
+}
+
+async function copiarNota(tipo, id){
+  const p = pedidoUnificado(tipo, id);
+  if (!p) return;
+  const blob = await new Promise(r => notaEmCanvas(dadosDaNota(p)).toBlob(r, "image/png"));
+  avisoRapido(blob && await copiarImagemBlob(blob) ? "Imagem copiada" : "Não foi possível copiar a imagem");
+}
+
+/* A nota de qualquer pedido, do site ou lançado no painel: a mesma
+   imagem que vai para o cliente, com o envio logo abaixo. */
+function verNotaPedido(tipo, id){
+  const p = pedidoUnificado(tipo, id);
+  if (!p) return;
+  const url = notaEmCanvas(dadosDaNota(p)).toDataURL("image/png");
+  document.getElementById("modal-slot").innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)fecharModal()">
+      <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="nota-tit" style="max-width:26rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem">
+          <h2 id="nota-tit" class="display" style="font-size:1.15rem;font-weight:900">
+            ${p.numero ? "Pedido #" + p.numero : "Nota"} · ${esc(p.cliente)}</h2>
+          <button class="back-btn" style="box-shadow:none" aria-label="Fechar" onclick="fecharModal()">✕</button>
+        </div>
+        <img src="${url}" alt="Nota do pedido de ${esc(p.cliente)}"
+          style="display:block;width:100%;max-height:62dvh;object-fit:contain;margin-top:.75rem;
+            border-radius:.75rem;background:var(--chantilly)">
+        <div style="display:flex;gap:.5rem;margin-top:1rem">
+          <button class="btn btn-primary" style="flex:1;white-space:nowrap" onclick="compartilharNota('${tipo}','${id}')">
+            Enviar no WhatsApp</button>
+          <button class="btn btn-ghost" onclick="copiarNota('${tipo}','${id}')">Copiar imagem</button>
+        </div>
+      </div>
+    </div>`;
 }
 
 /* ==========================================================
@@ -3331,28 +3479,20 @@ function textoDoCartao(d){
 async function compartilharCartao(tipo, ref){
   const d = dadosDoCartao(tipo, ref);
   if (!d){ alert("Cartão não encontrado."); return; }
+  await enviarImagemWhatsApp({
+    canvas: cartaoEmCanvas(d),
+    nomeArq: `cartao-${semAcentoMin(d.nome || "cliente").replace(/\s+/g, "-")}.png`,
+    textoCurto: `Acompanhe seu cartão em ${location.origin}`,
+    textoCompleto: textoDoCartao(d),
+    telefone: d.telefone || "",
+  });
+}
 
-  const texto  = textoDoCartao(d);
-  const canvas = cartaoEmCanvas(d);
-  const blob   = await new Promise(r => canvas.toBlob(r, "image/png"));
-  const nomeArq = `cartao-${semAcentoMin(d.nome || "cliente").replace(/\s+/g, "-")}.png`;
-  const arquivo = blob ? new File([blob], nomeArq, { type: "image/png" }) : null;
-
-  if (arquivo && navigator.canShare?.({ files: [arquivo] })){
-    try { await navigator.share({ files: [arquivo], text: texto }); return; }
-    catch (e){ if (e?.name === "AbortError") return; }
-  }
-
-  if (blob){
-    const a = document.createElement("a");
-    a.download = nomeArq;
-    a.href = URL.createObjectURL(blob);
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  }
-  const tel = digitos(d.telefone || "");
-  const destino = tel ? `https://wa.me/55${tel}?text=` : "https://wa.me/?text=";
-  window.open(destino + encodeURIComponent(texto), "_blank");
+async function copiarCartao(tipo, ref){
+  const d = dadosDoCartao(tipo, ref);
+  if (!d) return;
+  const blob = await new Promise(r => cartaoEmCanvas(d).toBlob(r, "image/png"));
+  avisoRapido(blob && await copiarImagemBlob(blob) ? "Imagem copiada" : "Não foi possível copiar a imagem");
 }
 
 /* Qual cartão pertence a este pedido. Ficha ligada a uma conta usa o
@@ -4268,10 +4408,10 @@ function vAdminHeader(){
             ? `<img src="${MARCA.logo}" alt="Conezyn" style="height:1.8rem;width:auto;max-width:6rem;
                  object-fit:contain;display:block">`
             : `<span aria-hidden style="font-size:1.2rem">🍦</span>Conezyn`}
-          <span style="color:var(--framboesa)">· Painel Adm</span></p>
+          <span style="color:var(--framboesa);white-space:nowrap">· Painel</span></p>
       </div>
       <div style="display:flex;align-items:center;gap:.75rem">
-        <span class="pill-pend" aria-live="polite">Pedidos pendentes: ${pend}</span>
+        ${pend ? `<button class="pill-pend" aria-live="polite" onclick="S.adminTab='pedidos';S.adminFiltro='Pedido feito';render()">${pend} pendente${pend === 1 ? "" : "s"}</button>` : ""}
         <button style="font-size:.75rem;font-weight:600;color:rgb(62 39 35/.6);text-decoration:underline"
           onclick="nav('home')">Ver loja</button>
       </div>
@@ -4357,39 +4497,12 @@ function vAdminNotif(){
       </label>
     </section>
 
-    <section class="card" style="padding:1.25rem">
-      <h2 class="display" style="font-size:1.1rem;font-weight:700">Para a notificação ficar na tela até você fechar</h2>
+    <details class="card" style="padding:1rem 1.25rem">
+      <summary style="cursor:pointer;font-weight:700">O aviso some sozinho ou não aparece?</summary>
       <p class="muted" style="margin-top:.5rem;font-size:.875rem">
-        Quem decide isso é o macOS, não o site. Em <strong>Ajustes do Sistema → Notificações →
-        seu navegador</strong>, escolha o estilo <strong>Alertas</strong> (não “Banners”) e ative “Mostrar prévias”.
-        Em Banners, o sistema remove o aviso sozinho em poucos segundos.</p>
-      <p class="muted" style="margin-top:.5rem;font-size:.875rem">
-        Se o <strong>Foco / Não Perturbe</strong> estiver ligado, nada aparece — libere o navegador nele.
-        No Chrome, evite que a aba do painel seja descartada: clique com o botão direito na aba e escolha <strong>Fixar</strong>.</p>
-    </section>
-
-    <section class="card" style="padding:1.25rem">
-      <h2 class="display" style="font-size:1.1rem;font-weight:700">Personalização do aviso</h2>
-      <p class="muted" style="margin-top:.5rem;font-size:.875rem">
-        Título e texto são totalmente editáveis (bloco <strong>NOTIF_TEXTO</strong> no código) e já usam
-        o ícone do cone como miniatura. Duas coisas, porém, quem controla é o macOS e não o site:
-        o <strong>ícone grande à esquerda</strong> é sempre o do navegador, e a
-        <strong>linha com o endereço do site</strong> não pode ser removida.</p>
-      <p class="muted" style="margin-top:.5rem;font-size:.875rem">
-        Para ver o cone no lugar do logo do Chrome, use o <strong>Safari</strong>: nele o aviso sai
-        com o ícone do próprio site.</p>
-    </section>
-
-    <section class="card" style="padding:1.25rem">
-      <h2 class="display" style="font-size:1.1rem;font-weight:700">Limite desta versão</h2>
-      <p class="muted" style="margin-top:.5rem;font-size:.875rem">
-        O aviso funciona com esta aba aberta em qualquer lugar — em segundo plano, minimizada,
-        com você em outro aplicativo. Se o navegador for <strong>fechado por completo</strong>, nada é disparado:
-        isso exige Web Push com Service Worker e um servidor de envio, previsto para a Onda 2, junto do Supabase.</p>
-      <p class="muted" style="margin-top:.5rem;font-size:.875rem">
-        Nesta versão de demonstração os pedidos vivem apenas nesta aba, então o teste real do comportamento
-        é o botão “Testar em 8s”. Com o Supabase no ar, o pedido de um cliente chega pelo Realtime e dispara o aviso sozinho.</p>
-    </section>
+        macOS: Ajustes do Sistema → Notificações → navegador → estilo <strong>Alertas</strong>.
+        Com Foco / Não Perturbe ligado, nada aparece. No Chrome, fixe a aba do painel.</p>
+    </details>
 
     ${S.notif.log.length>0?`<section class="card" style="padding:1.25rem">
       <h2 class="display" style="font-size:1.1rem;font-weight:700">Histórico recente</h2>
@@ -4627,7 +4740,7 @@ function vAdminDash(){
     <div class="grid c2">
       <section class="card" style="padding:1.25rem">
         <h2 class="display" style="font-size:1.1rem;font-weight:700">Mais vendidos (geral)</h2>
-        ${ranking.length===0 ? `<p class="muted" style="margin-top:.5rem;font-size:.875rem">Sem vendas registradas ainda — faça um pedido na loja para ver os dados chegando.</p>`
+        ${ranking.length===0 ? `<p class="muted" style="margin-top:.5rem;font-size:.875rem">Sem vendas ainda.</p>`
           : `<ol style="list-style:none;margin-top:.75rem;display:flex;flex-direction:column;gap:.5rem;font-size:.875rem">
               ${ranking.map(([n,q],i)=>`<li style="display:flex;justify-content:space-between;border-bottom:1px solid rgb(62 39 35/.08);padding-bottom:.5rem">
                 <span><strong style="color:var(--casquinha)">${i+1}.</strong> ${esc(n)}</span>
@@ -4639,7 +4752,6 @@ function vAdminDash(){
           : `<ul style="list-style:none;margin-top:.75rem;display:flex;flex-direction:column;gap:.5rem;font-size:.875rem">
               ${esgotados.map(p=>`<li style="display:flex;justify-content:space-between">
                 <span>${p.emoji} ${esc(p.nome)}</span><strong style="color:var(--framboesa)">Esgotado</strong></li>`).join("")}</ul>`}
-        <p class="muted" style="margin-top:.75rem;font-size:.72rem">Cadastro e edição de produtos entram na Onda 2 (com Supabase).</p>
       </section>
     </div>
 
@@ -4647,9 +4759,7 @@ function vAdminDash(){
     <section class="card" style="padding:1.25rem" aria-labelledby="marca">
       <h2 id="marca" class="display" style="font-size:1.1rem;font-weight:700">Logo da loja</h2>
       <p class="muted" style="font-size:.8rem;margin-top:.25rem">
-        Aparece no topo do site e nas telas de entrada. Ideal: horizontal, com fundo transparente.
-        <strong>SVG é o melhor formato</strong> — fica nítido em qualquer tela e sobe sem conversão.
-        PNG e JPG também servem.</p>
+        Horizontal, fundo transparente · SVG ou PNG</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:.9rem">
         <div style="background:var(--cacau);border-radius:.8rem;padding:.6rem 1rem;display:grid;place-items:center;min-width:9rem">
           ${MARCA.logo
@@ -4667,8 +4777,7 @@ function vAdminDash(){
       <h2 class="display" style="font-size:1.1rem;font-weight:700;margin-top:1.5rem">
         Ícone do site (favicon)</h2>
       <p class="muted" style="font-size:.8rem;margin-top:.25rem">
-        Aparece na aba do navegador e no atalho da tela inicial do celular.
-        Use uma imagem <strong>quadrada</strong> e bem simples — ela é exibida em 16 pixels.</p>
+        Quadrado e simples</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:.9rem">
         <div style="background:var(--chantilly-esc);border-radius:.6rem;padding:.5rem;
           display:grid;place-items:center;width:4rem;height:4rem">
@@ -4687,8 +4796,7 @@ function vAdminDash(){
 
       <h2 class="display" style="font-size:1.1rem;font-weight:700;margin-top:1.5rem">Imagem de destaque da home</h2>
       <p class="muted" style="font-size:.8rem;margin-top:.25rem">
-        Aparece grande no canto inferior direito do bloco escuro do topo.
-        Ideal: foto do cone <strong>recortada, em PNG com fundo transparente</strong>, na vertical.</p>
+        Vertical, PNG com fundo transparente</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:.9rem">
         <div style="background:var(--cacau);border-radius:.8rem;padding:.6rem;display:grid;place-items:center;
           min-width:7rem;min-height:5rem">
@@ -4707,9 +4815,7 @@ function vAdminDash(){
       <h2 class="display" style="font-size:1.1rem;font-weight:700;margin-top:1.5rem">
         Animação de carregamento</h2>
       <p class="muted" style="font-size:.8rem;margin-top:.25rem">
-        Três quadros que se alternam a cada 0,2 segundo, na ordem
-        <strong>2 → 3 → 2 → 1</strong>, repetindo. Use PNG com fundo transparente e o mesmo
-        enquadramento nos três, para o movimento ficar contínuo.</p>
+        3 quadros · PNG transparente, mesmo enquadramento</p>
       <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:.9rem">
         ${[1,2,3].map(n => `<div style="text-align:center">
           <div style="background:var(--cacau);border-radius:.8rem;padding:.6rem;display:grid;
@@ -4729,11 +4835,8 @@ function vAdminDash(){
             onclick="removerQuadro(${n})">remover</button>` : ""}
         </div>`).join("")}
       </div>
-      <p class="muted" style="font-size:.75rem;margin-top:.5rem">
-        Com menos de dois quadros enviados, o site mostra um indicador simples girando.</p>
     </section>
 
-    <button class="btn btn-primary" style="align-self:start;min-height:3rem" onclick="S.adminTab='pedidos';render()">Gerenciar pedidos →</button>
   </div>`;
 }
 /* ============================================================
@@ -4814,10 +4917,10 @@ function lerFormPedido(){
   pega("fp-forma", "forma");
   pega("fp-valor", "valor");
   pega("fp-obs", "observacao");
-  const cb = document.getElementById("fp-brinde");
-  if (cb) f.brinde = cb.checked;
   const cbn = document.getElementById("fp-cbrinde");
   if (cbn) f.conesBrinde = Math.max(parseInt(cbn.value, 10) || 0, 0);
+  const totalCones = f.linhas.reduce((n, l) => n + (l.sabor.trim() ? l.qtd || 0 : 0), 0);
+  f.brinde = totalCones > 0 && f.conesBrinde >= totalCones;
   const av = document.getElementById("fp-avisar");
   f.avisar = av ? av.checked : false;
   const cbe = document.getElementById("fp-baixa");
@@ -4840,7 +4943,56 @@ function aoEscolherCliente(_id, nome){
   f.clienteRef = escolhida ? escolhida.ref : null;
   f.telefone = escolhida ? digitos(escolhida.detalhe || "") : "";
   f.descontos = [];
-  render();
+  // Pedido novo: se a pessoa tem cartão completo, o brinde já entra.
+  if (!f.id){
+    f.brindeAuto = brindesPendentes(f.clienteRef, nome);
+    f.brindeManual = false;
+  }
+  sugerirValorPedido();
+}
+
+/* Quantos brindes a pessoa ainda tem para receber. */
+function brindesDaConta(c, carimbos = null, fora = null){
+  const carimbosBase = c.carimbos || 0, foraBase = c.brindes_usados_fora || 0;
+  const resgates = S.pedidos.filter(p =>
+    p.clienteId === c.id && p.brinde > 0 && p.status !== "Cancelado").length;
+  const completosBase = progressoCartoes(carimbosBase).completos;
+  const calculado = Math.max(completosBase - (c.brindes_usados ?? resgates) - foraBase, 0);
+  // o banco sabe se há brinde; a conta acima diz quantos
+  const base = typeof c.tem_brinde === "boolean"
+    ? (c.tem_brinde ? Math.max(calculado, 1) : 0) : calculado;
+  if (carimbos == null && fora == null) return base;
+  const completos = progressoCartoes(carimbos ?? carimbosBase).completos;
+  return Math.max(base + (completos - completosBase) - ((fora ?? foraBase) - foraBase), 0);
+}
+
+function brindesPendentes(ref, nome){
+  let tipo = null, id = null;
+  if (ref) [tipo, id] = String(ref).split(":");
+  else {
+    const alvo = semAcentoMin(nome || "");
+    if (!alvo) return 0;
+    let c = S.admin.clientes.find(x => semAcentoMin(x.nome) === alvo);
+    const fl = S.admin.fichas.find(x => semAcentoMin(x.nome) === alvo);
+    if (!c && fl?.vinculado_a) c = S.admin.clientes.find(x => x.id === fl.vinculado_a);
+    if (c){ tipo = "conta"; id = c.id; } else if (fl){ tipo = "ficha"; id = fl.id; } else return 0;
+  }
+  if (tipo === "ficha"){
+    const fi = S.admin.fichas.find(x => x.id === id);
+    if (fi?.vinculado_a) return brindesPendentes("conta:" + fi.vinculado_a);
+    const d = dadosDoCartao("ficha", id);
+    return d ? Math.max(d.completos - d.brindes, 0) : 0;
+  }
+  const c = S.admin.clientes.find(x => x.id === id);
+  return c ? brindesDaConta(c) : 0;
+}
+
+function mudarBrinde(delta){
+  const f = lerFormPedido();
+  const total = f.linhas.reduce((n, l) => n + (l.qtd || 0), 0);
+  f.conesBrinde = Math.min(Math.max((f.conesBrinde || 0) + delta, 0), total);
+  f.brindeManual = true;
+  sugerirValorPedido();
 }
 
 function alternarDesconto(id, marcado){
@@ -4850,32 +5002,6 @@ function alternarDesconto(id, marcado){
     ? [...new Set([...f.descontos, id])]
     : f.descontos.filter(x => x !== id);
   sugerirValorPedido();
-}
-
-function marcarComoBrinde(marcado){
-  const cb = document.getElementById("fp-brinde");
-  if (cb) cb.checked = marcado;
-  const f = lerFormPedido();
-  f.brinde = marcado;
-  const total = f.linhas.reduce((n, l) => n + (l.qtd || 0), 0);
-  if (marcado){
-    f.valor = mascaraValor("0");
-    f.pagamento = "";
-    f.conesBrinde = total;      // pedido inteiro grátis
-  } else if (f.conesBrinde >= total){
-    f.conesBrinde = 0;
-  }
-  render();
-}
-
-/* Quantos cones deste pedido saíram de graça. Eles não geram
-   carimbo e contam como brinde usado no perfil do cliente. */
-function aoMudarConesBrinde(){
-  const f = lerFormPedido();
-  const total = f.linhas.reduce((n, l) => n + (l.qtd || 0), 0);
-  f.conesBrinde = Math.min(Math.max(f.conesBrinde || 0, 0), total);
-  f.brinde = total > 0 && f.conesBrinde === total;
-  render();
 }
 
 function addLinhaPedido(){ const f = lerFormPedido(); f.linhas.push({ sabor:"", qtd:1 }); render(); }
@@ -4890,35 +5016,40 @@ function removerLinhaPedido(i){
 function sugerirValorPedido(){
   const f = lerFormPedido();
   const itens = f.linhas.filter(l => l.sabor.trim());
-  if (!itens.length) return;
   const cones = itens.reduce((n, l) => n + l.qtd, 0);
-  let total = 0, menorDelta = null;
+
+  // pedido novo com brinde descoberto pelo cartão: acompanha a quantidade
+  if (!f.id && !f.brindeManual) f.conesBrinde = Math.min(f.brindeAuto || 0, cones);
+  f.conesBrinde = Math.min(f.conesBrinde || 0, cones);
+  f.brinde = cones > 0 && f.conesBrinde >= cones;
+  if (!itens.length){ render(); return; }
+
+  // cada cone com seu preço; o brinde sai dos mais baratos
+  const unidades = [];
   itens.forEach(l => {
     const p = PRODUTOS.find(x => semAcentoMin(x.nome) === semAcentoMin(l.sabor));
-    const dupla = p ? p.dupla : 1200;
-    const unit  = p ? p.unit  : 1400;
-    total += dupla * l.qtd;
-    const d = unit - dupla;
-    if (menorDelta === null || d < menorDelta) menorDelta = d;
+    for (let k = 0; k < l.qtd; k++) unidades.push({ unit: p ? p.unit : 1400, dupla: p ? p.dupla : 1200 });
   });
-  if (cones % 2 === 1) total += menorDelta || 0;
+  unidades.sort((a, b) => a.dupla - b.dupla);
+  const pagos = unidades.slice(f.conesBrinde);
+
+  let total = 0;
+  if (pagos.length === 1) total = pagos[0].unit;
+  else if (pagos.length > 1){
+    total = pagos.reduce((n, u) => n + u.dupla, 0);
+    if (pagos.length % 2 === 1) total += Math.min(...pagos.map(u => u.unit - u.dupla));
+  }
 
   // desconto do cartão: sobre o cone mais caro, como no site
   const disp = descontosDoFormulario();
-  const marcados = (f.descontos || []).filter(id => disp.some(d => d.id === id));
-  const pct = Math.min(disp.filter(d => marcados.includes(d.id))
+  const pct = Math.min(disp.filter(d => (f.descontos || []).includes(d.id))
     .reduce((n, d) => n + d.percentual, 0), 100);
-
-  if (pct > 0){
-    let maior = 0;
-    itens.forEach(l => {
-      const p = PRODUTOS.find(x => semAcentoMin(x.nome) === semAcentoMin(l.sabor));
-      const preco = cones === 1 ? (p ? p.unit : 1400) : (p ? p.dupla : 1200);
-      if (preco > maior) maior = preco;
-    });
+  if (pct > 0 && pagos.length){
+    const maior = Math.max(...pagos.map(u => pagos.length === 1 ? u.unit : u.dupla));
     total = Math.max(total - Math.round(maior * pct / 100), 0);
   }
 
+  if (f.brinde) f.pagamento = "";
   f.valor = mascaraValor(String(total));
   render();
 }
@@ -5155,11 +5286,7 @@ function vFormularioPedido(){
         .reduce((n, d) => n + d.percentual, 0), 100);
       return `<div style="margin-top:.9rem;padding:.7rem .8rem;border-radius:.6rem;
           background:rgba(63,191,127,.12);border-left:3px solid var(--pistache)">
-        <p style="font-weight:700;font-size:.78rem;color:#1F7A4D">
-          🎫 Descontos guardados de ${esc(f.cliente)}</p>
-        <p class="muted" style="font-size:.7rem;margin-top:.15rem">
-          Incide sobre um cone, o de maior valor do pedido. Marcando mais de um, os
-          percentuais somam.</p>
+        <p style="font-weight:700;font-size:.78rem;color:#1F7A4D">🎫 Descontos guardados</p>
         <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem">
           ${disp.map(d => `<label style="display:flex;align-items:center;gap:.35rem;
               font-size:.8rem;font-weight:700;cursor:pointer;background:var(--chantilly);
@@ -5170,7 +5297,7 @@ function vFormularioPedido(){
           </label>`).join("")}
         </div>
         ${soma > 0 ? `<p style="font-size:.78rem;font-weight:700;color:#1F7A4D;margin-top:.5rem">
-          Aplicando ${soma}% no cone mais caro.</p>` : ""}
+          −${soma}% no cone mais caro</p>` : ""}
       </div>`;
     })()}
 
@@ -5180,25 +5307,26 @@ function vFormularioPedido(){
           style="display:block;margin-top:.15rem"></label>
       <label style="font-size:.72rem;font-weight:600;min-width:8rem">Forma
         ${campoComLista("fp-forma", { valor:f.forma, placeholder:"Pix", opcoes:formas, permitirNovo:true })}</label>
-      <label style="font-size:.72rem;font-weight:600;min-width:7rem">Valor do pedido
+      <label style="font-size:.72rem;font-weight:600;min-width:7rem">Valor
         <input id="fp-valor" class="field" inputmode="numeric" value="${esc(f.valor)}"
           placeholder="0,00" oninput="aoDigitarValor(this)"
           style="display:block;margin-top:.15rem;text-align:right"></label>
-      <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .7rem;font-size:.72rem"
-        onclick="sugerirValorPedido()">Sugerir valor</button>
-      <label style="font-size:.72rem;font-weight:600;min-width:8rem;color:#B4590F">
-        Cones de brinde
-        <input id="fp-cbrinde" class="field" type="number" min="0"
-          max="${f.linhas.reduce((n, l) => n + (l.qtd || 0), 0)}"
-          value="${f.conesBrinde ?? 0}" onchange="aoMudarConesBrinde()"
-          style="width:5rem;padding:.4rem .6rem;display:block;margin-top:.15rem;text-align:center">
-      </label>
-      <label style="display:flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:700;
-        color:#B4590F;cursor:pointer;padding-bottom:.4rem">
-        <input type="checkbox" id="fp-brinde" ${f.brinde ? "checked" : ""}
-          onchange="marcarComoBrinde(this.checked)" style="width:1rem;height:1rem">
-        Pedido inteiro de brinde
-      </label>
+      ${(() => {
+        const total = f.linhas.reduce((n, l) => n + (l.qtd || 0), 0);
+        const n = Math.min(f.conesBrinde || 0, total);
+        return `<div class="brinde-ctl ${n > 0 ? "on" : ""}">
+          <span class="rotulo" style="color:inherit">🎁 Brinde${f.brindeAuto > 0 && !f.id
+            ? ` <span class="brinde-auto">cartão completo</span>` : ""}</span>
+          <div class="stepper">
+            <button type="button" aria-label="Um cone de brinde a menos" onclick="mudarBrinde(-1)"
+              ${n <= 0 ? "disabled" : ""}>−</button>
+            <span aria-live="polite">${n}</span>
+            <button type="button" aria-label="Um cone de brinde a mais" onclick="mudarBrinde(1)"
+              ${n >= total ? "disabled" : ""}>+</button>
+          </div>
+          <input type="hidden" id="fp-cbrinde" value="${n}">
+        </div>`;
+      })()}
       ${f.id ? "" : `<label style="display:flex;align-items:center;gap:.4rem;font-size:.78rem;
         font-weight:700;color:var(--cacau);cursor:pointer;padding-bottom:.4rem">
         <input type="checkbox" id="fp-baixa" ${f.baixarEstoque !== false ? "checked" : ""}
@@ -5207,18 +5335,15 @@ function vFormularioPedido(){
       </label>`}
       ${f.pagamento ? "" : `<label style="display:flex;align-items:center;gap:.4rem;font-size:.78rem;
         font-weight:700;color:var(--framboesa);cursor:pointer;padding-bottom:.4rem"
-        title="A pessoa vê um aviso com o pedido assim que entrar no site">
+>
         <input type="checkbox" id="fp-avisar" ${f.avisar ? "checked" : ""}
           onchange="lerFormPedido()" style="width:1rem;height:1rem">
         Avisar o cliente
       </label>`}
     </div>
-    <p class="muted" style="font-size:.72rem;margin-top:.3rem">
-      ${f.id ? "O valor veio da ficha. Pode alterar à vontade."
-             : "O valor é sugerido pelo preço dos sabores escolhidos. Pode alterar à vontade."}</p>
 
     <label style="font-size:.72rem;font-weight:600;display:block;margin-top:.9rem">Observação
-      <textarea id="fp-obs" class="field" rows="2" placeholder="Anote o que quiser sobre este pedido"
+      <textarea id="fp-obs" class="field" rows="2"
         style="display:block;margin-top:.15rem;width:100%;resize:vertical;font-family:inherit"
         >${esc(f.observacao || "")}</textarea></label>
 
@@ -5316,9 +5441,6 @@ function vFormularioPedidoSite(p){
 
   return `<div class="card" style="padding:1.1rem;background:var(--chantilly-esc);margin-top:.75rem">
     <p style="font-weight:700;font-size:.9rem">Editando pedido #${p.numero}</p>
-    <p class="muted" style="font-size:.72rem;margin-top:.2rem">
-      Os sabores ficam como o cliente escolheu. Todo o resto é editável,
-      mesmo com o pedido pago.</p>
 
     ${vConesDoPedido(p, f)}
 
@@ -5336,9 +5458,6 @@ function vFormularioPedidoSite(p){
         <input id="fs-pagamento" class="field" type="date" value="${esc(f.pagamento || "")}"
           style="display:block;margin-top:.15rem"></label>
     </div>
-    <p class="muted" style="font-size:.7rem;margin-top:.3rem">
-      Informar a data do pagamento marca o pedido como pago. Apagando a data,
-      ele volta para entregue.</p>
 
     ${disp.length ? `<div style="margin-top:.9rem;padding:.7rem .8rem;border-radius:.6rem;
         background:rgba(63,191,127,.12);border-left:3px solid var(--pistache)">
@@ -5506,64 +5625,6 @@ async function salvarPedidoSite(pedidoId){
   S.admin.formSite = null;
   await Promise.all([carregarAdmin(), carregarPedidos()]);
   render();
-}
-
-function verNotaFicha(id){
-  const c = S.admin.compras.find(x => x.id === id);
-  if (!c) return;
-  const f = S.admin.fichas.find(x => x.id === c.pre_cliente_id);
-  const itens = Array.isArray(c.itens) && c.itens.length
-    ? c.itens : [{ sabor: c.sabores || "Cones", quantidade: c.quantidade }];
-  const status = statusDaFicha(c);
-
-  document.getElementById("modal-slot").innerHTML = `
-    <div class="modal-overlay" onclick="if(event.target===this)fecharModal()">
-      <div class="modal card" role="dialog" aria-modal="true" style="max-width:26rem">
-        <div style="display:flex;justify-content:space-between;align-items:start;gap:.75rem">
-          <div>
-            <p class="muted" style="font-size:.72rem;font-weight:700;text-transform:uppercase;
-              letter-spacing:.05em">Pedido registrado no painel</p>
-            <h2 class="display" style="font-size:1.25rem;font-weight:900">
-              ${esc(f?.nome || "Cliente")}</h2>
-            ${f?.telefone ? `<p class="muted" style="font-size:.78rem">
-              ${esc(mascaraTelefone(f.telefone))}</p>` : ""}
-          </div>
-          <button class="back-btn" style="box-shadow:none" aria-label="Fechar"
-            onclick="fecharModal()">✕</button>
-        </div>
-
-        <p style="margin-top:.75rem">
-          <span class="status st-${String(status).replace(/ /g,"_")}">${status}</span></p>
-
-        <dl class="linhas" style="margin-top:.75rem">
-          ${itens.map(i => `<div><dt>${i.quantidade}× ${esc(i.sabor)}</dt><dd></dd></div>`).join("")}
-          <div><dt class="muted">Total de cones</dt><dd><strong>${c.quantidade}</strong></dd></div>
-        </dl>
-
-        <dl class="dados-grade" style="margin-top:.75rem">
-          <div class="dado"><dt>Entrega</dt>
-            <dd>${dataBrCurta(c.data_entrega) || "—"}</dd></div>
-          <div class="dado"><dt>Pagamento</dt>
-            <dd>${dataBrCurta(c.data_pagamento) || "pendente"}</dd></div>
-          <div class="dado"><dt>Forma</dt>
-            <dd>${esc(c.forma_pagamento || "—")}</dd></div>
-          <div class="dado destaque"><dt>Valor</dt>
-            <dd>${c.valor_centavos != null ? reais(c.valor_centavos) : "—"}</dd></div>
-        </dl>
-
-        <div style="display:flex;gap:.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap">
-          <button class="btn btn-ghost" style="min-height:2.2rem;padding:.3rem .9rem;font-size:.78rem"
-            onclick="fecharModal();S.adminTab='pedidos';editarPedidoFicha('${c.id}')">Editar pedido</button>
-        </div>
-      </div>
-    </div>`;
-}
-
-function verNota(id){
-  const p = S.pedidos.find(x => x.id === id);
-  if (!p) return;
-  S.voltarPara = "admin";
-  nav("confirmado", p.numero);
 }
 
 /* ============================================================
@@ -5799,78 +5860,78 @@ function vDetalhePedido(p){
   </div>`;
 }
 
+/* "2× Brigadeiro, KitKat": os sabores do pedido numa linha só. */
+function resumoSabores(p){
+  const m = new Map();
+  p.itens.forEach(i => m.set(i.sabor, (m.get(i.sabor) || 0) + (i.quantidade || 0)));
+  return [...m].map(([sabor, q]) => q > 1 ? `${q}× ${sabor}` : sabor).join(", ");
+}
+
+function alternarPedido(chave){
+  S.admin.pedidoAberto = S.admin.pedidoAberto === chave ? null : chave;
+  render();
+}
+
+/* Um pedido por linha: data, cliente, sabores, valor, status e ações.
+   Os detalhes abrem na própria linha. */
 function vCardPedido(p){
-  const editando = S.admin.pedidoEditando === `${p.tipo}:${p.id}`;
+  const chave = `${p.tipo}:${p.id}`;
+  const editando = S.admin.pedidoEditando === chave;
+  const aberto = !editando && S.admin.pedidoAberto === chave;
   const alvoCartao = cartaoDoPedido(p);
-  return `<div class="card" style="padding:1rem">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;align-items:start">
-      <div style="min-width:0;flex:1">
-        <p class="display" style="font-size:1.15rem;font-weight:900;line-height:1.2">
-          ${esc(p.cliente)}
-          ${p.ehBrinde ? `<span class="badge" style="background:#EB791C;color:#fff;
-            margin-left:.35rem;text-transform:none;vertical-align:middle">brinde</span>` : ""}</p>
-        <p class="muted" style="font-size:.75rem;margin-top:.1rem">
-          ${p.numero ? "Pedido #" + p.numero
-            : `<span class="badge b-classico" style="font-size:.6rem">lançado por você</span>`}
-          ${p.apelidoFicha ? ` · ficha: ${esc(p.apelidoFicha)}` : ""}
-          ${p.telefone ? " · " + esc(mascaraTelefone(p.telefone)) : ""}
-          ${p.local ? " · 📍 " + esc(p.local) : ""}</p>
-        <p class="muted" style="font-size:.75rem;margin-top:.15rem">
-          ${p.entrega ? "entrega " + dataBrCurta(p.entrega)
-            : p.quando ? new Date(p.quando).toLocaleDateString("pt-BR") : "sem data"}
-          ${p.pagamento ? " · pago em " + dataBrCurta(p.pagamento)
-            : " · pagamento pendente"}
-          ${p.forma ? " · " + esc(p.forma) : ""}</p>
-      </div>
+  const quando = p.entrega ? String(p.entrega).slice(0, 10) + "T12:00" : p.quando;
+  const dt = quando ? new Date(quando) : null;
+  const dia = dt && !isNaN(dt) ? dt.toLocaleDateString("pt-BR", { day:"2-digit", month:"2-digit" }) : "—";
+  const brindes = p.abatimentos?.conesBrinde || (p.brinde > 0 ? 1 : 0);
+  const st = String(p.status).replace(/ /g, "_");
+  const statusOpcoes = ["Pedido feito","Entregue","Pagamento concluído","Brinde","Cancelado"]
+    .filter(x => x !== "Brinde" || p.tipo === "ficha");
+  const info = [
+    p.telefone ? esc(mascaraTelefone(p.telefone)) : "",
+    p.local ? "📍 " + esc(p.local) : "",
+    p.pagamento ? "pago em " + dataBrCurta(p.pagamento) : "",
+    p.forma ? esc(p.forma) : "",
+    p.apelidoFicha ? "ficha: " + esc(p.apelidoFicha) : "",
+  ].filter(Boolean).join(" · ");
 
-      <div style="text-align:right;flex-shrink:0">
-        <span class="status st-${String(p.status).replace(/ /g,"_")}">${p.status}</span>
-      </div>
-    </div>
-
-    ${vDetalhePedido(p)}
-
-    ${p.presente ? `<p style="font-size:.75rem;font-weight:700;color:var(--cacau-claro);margin-top:.25rem">
-      🎁 Presente para ${esc(p.destinatario || "")}</p>` : ""}
-
-    ${p.observacao ? `<p style="font-size:.78rem;margin-top:.5rem;padding:.5rem .65rem;
-      background:var(--chantilly);border-radius:.5rem;white-space:pre-wrap">
-      <strong class="muted" style="font-size:.7rem;text-transform:uppercase;letter-spacing:.05em">
-        Observação</strong><br>${esc(p.observacao)}</p>` : ""}
-
-    <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem;
-        border-top:1px solid rgb(62 39 35/.08);padding-top:.6rem">
-      <select class="field" style="width:auto;padding:.25rem .5rem;font-size:.74rem"
-        aria-label="Status do pedido de ${esc(p.cliente)}"
-        onchange="${p.tipo === "site"
-          ? `mudarStatus('${p.id}', this.value)`
-          : `mudarStatusFicha('${p.id}', this.value)`}">
-        ${["Pedido feito","Entregue","Pagamento concluído","Brinde","Cancelado"]
-          .filter(st => st !== "Brinde" || p.tipo === "ficha")
-          .map(st => `<option value="${st}" ${p.status===st?"selected":""}>${st}</option>`).join("")}
+  return `<article class="ped-linha ${aberto || editando ? "aberta" : ""}">
+    <div class="ped-topo">
+      <button class="ped-abrir" aria-expanded="${aberto}" onclick="alternarPedido('${chave}')">
+        <span class="ped-data">${dia}</span>
+        <span class="ped-quem">
+          <span class="ped-nome">${esc(p.cliente)}</span>
+          <span class="ped-meta">${p.numero ? "#" + p.numero : "Painel"} · ${esc(resumoSabores(p))}${
+            brindes && !p.ehBrinde ? ` · 🎁 ${brindes}` : ""}</span>
+        </span>
+        <span class="ped-valor ${p.ehBrinde ? "brinde" : ""}">${
+          p.ehBrinde ? "🎁 Brinde" : p.valor != null ? reais(p.valor) : "—"}</span>
+      </button>
+      <select class="ped-status status st-${st}" aria-label="Status do pedido de ${esc(p.cliente)}"
+        onchange="${p.tipo === "site" ? `mudarStatus('${p.id}', this.value)` : `mudarStatusFicha('${p.id}', this.value)`}">
+        ${statusOpcoes.map(x => `<option value="${x}" ${p.status === x ? "selected" : ""}>${x}</option>`).join("")}
       </select>
-      <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .8rem;font-size:.74rem"
-        onclick="${p.tipo === "site" ? `verNota('${p.id}')` : `verNotaFicha('${p.id}')`}">Ver nota</button>
-      <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .8rem;font-size:.74rem"
-        title="Gera a imagem da nota e abre o WhatsApp com a mensagem pronta"
-        onclick="compartilharNota('${p.tipo}','${p.id}')">Compartilhar</button>
-      ${alvoCartao ? `<button class="btn btn-ghost"
-        style="min-height:2.1rem;padding:.25rem .8rem;font-size:.74rem"
-        title="Abre o cartão fidelidade de ${esc(p.cliente)}"
-        onclick="verCartaoDoPedido('${p.tipo}','${p.id}')">Cartão</button>` : ""}
-      <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .8rem;font-size:.74rem"
-        onclick="${p.tipo === "site"
-          ? `editarPedidoSite('${p.id}')`
-          : `editarPedidoFicha('${p.id}')`}">${editando ? "Cancelar" : "Editar"}</button>
-      <button class="btn" style="background:var(--framboesa);color:#fff;min-height:2.1rem;
-        padding:.25rem .8rem;font-size:.74rem"
-        onclick="${p.tipo === "site"
-          ? `excluirPedidoSite('${p.id}')`
-          : `excluirCompraFicha('${p.id}')`}">Excluir</button>
+      <div class="ped-acoes">
+        <button class="ped-btn" onclick="verNotaPedido('${p.tipo}','${p.id}')">Nota</button>
+        <button class="ped-btn" aria-pressed="${editando}"
+          onclick="${p.tipo === "site" ? `editarPedidoSite('${p.id}')` : `editarPedidoFicha('${p.id}')`}">${
+          editando ? "Fechar" : "Editar"}</button>
+      </div>
     </div>
 
-    ${editando ? (p.tipo === "site" ? vFormularioPedidoSite(p) : vFormularioPedido(p)) : ""}
-  </div>`;
+    ${aberto ? `<div class="ped-corpo">
+      ${info ? `<p class="ped-info">${info}</p>` : ""}
+      ${vDetalhePedido(p)}
+      ${p.presente ? `<p class="ped-nota-extra">🎁 Presente para ${esc(p.destinatario || "")}</p>` : ""}
+      ${p.observacao ? `<p class="ped-nota-extra" style="white-space:pre-wrap">${esc(p.observacao)}</p>` : ""}
+      <div class="ped-rodape">
+        ${alvoCartao ? `<button class="ped-btn" onclick="verCartaoDoPedido('${p.tipo}','${p.id}')">Cartão fidelidade</button>` : ""}
+        <button class="ped-btn perigo" onclick="${p.tipo === "site"
+          ? `excluirPedidoSite('${p.id}')` : `excluirCompraFicha('${p.id}')`}">Excluir</button>
+      </div>
+    </div>` : ""}
+
+    ${editando ? `<div class="ped-corpo">${p.tipo === "site" ? vFormularioPedidoSite(p) : vFormularioPedido(p)}</div>` : ""}
+  </article>`;
 }
 
 function vAdminPedidos(){
@@ -5924,65 +5985,52 @@ function vAdminPedidos(){
 
   const contar = st => lista.filter(p => p.status === st).length;
   const abas = [
-    ["todos", `Todos (${lista.length})`],
-    ["Pedido feito", `Pedido feito (${contar("Pedido feito")})`],
-    ["Entregue", `Entregue (${contar("Entregue")})`],
-    ["Pagamento concluído", `Pagamento concluído (${contar("Pagamento concluído")})`],
-    ["Cancelado", `Cancelado (${contar("Cancelado")})`],
-    ["brindes", `🎁 Brindes (${lista.filter(p => p.ehBrinde).length})`],
-  ];
+    ["todos", "Todos", lista.length],
+    ["Pedido feito", "Pedido feito", contar("Pedido feito")],
+    ["Entregue", "Entregue", contar("Entregue")],
+    ["Pagamento concluído", "Pago", contar("Pagamento concluído")],
+    ["Cancelado", "Cancelado", contar("Cancelado")],
+    ["brindes", "Brindes", lista.filter(p => p.ehBrinde).length],
+  ].filter(([id, , n]) => id === "todos" || id === aba || n > 0);
 
   return `<div style="display:flex;flex-direction:column;gap:1rem">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem">
-      <div>
-        <h1 class="display" style="font-size:1.5rem;font-weight:900">Pedidos</h1>
-        <p class="muted" style="font-size:.875rem">
-          Os pedidos do site e os lançados nas fichas, juntos, do mais recente para o mais antigo
-          pela data de entrega.</p>
-      </div>
+      <h1 class="display" style="font-size:1.5rem;font-weight:900">Pedidos</h1>
       <button class="btn btn-primary" onclick="abrirNovoPedido()">+ Novo pedido</button>
     </div>
 
-    <section class="card" style="padding:1rem;display:flex;flex-wrap:wrap;gap:1.25rem;
-        align-items:center;border-left:4px solid var(--casquinha)">
-      <div style="flex:1;min-width:11rem">
-        <p class="muted" style="font-size:.7rem;font-weight:700;text-transform:uppercase;
-          letter-spacing:.05em">A receber${alvo ? " de " + esc(alvo) : ""}</p>
-        <p class="display" style="font-size:1.8rem;font-weight:900;color:#B4590F;line-height:1.1">
+    <section class="ped-resumo card">
+      <div>
+        <p class="rotulo">A receber${alvo ? " de " + esc(alvo) : ""}</p>
+        <p class="display" style="font-size:1.6rem;font-weight:900;color:#B4590F;line-height:1.1">
           ${reais(totalReceber)}</p>
-        <p class="muted" style="font-size:.75rem">
-          ${aReceber.length} pedido(s) aguardando pagamento</p>
+        <p class="muted" style="font-size:.75rem">${aReceber.length} pedido${aReceber.length === 1 ? "" : "s"}</p>
       </div>
-      <div style="min-width:9rem">
-        <p class="muted" style="font-size:.7rem;font-weight:700;text-transform:uppercase;
-          letter-spacing:.05em">Já recebido</p>
-        <p class="display" style="font-size:1.2rem;font-weight:900;color:var(--pistache)">
-          ${reais(recebido)}</p>
+      <div>
+        <p class="rotulo">Recebido</p>
+        <p class="display" style="font-size:1.2rem;font-weight:900;color:var(--pistache)">${reais(recebido)}</p>
       </div>
-      <div style="min-width:12rem;flex:1">
-        <label class="muted" style="font-size:.7rem;font-weight:700;text-transform:uppercase;
-          letter-spacing:.05em" for="filtro-cliente">Filtrar por cliente</label>
-        ${campoComLista("filtro-cliente", { valor: alvo, placeholder: "Todos os clientes",
-          opcoes: nomes, aoEscolher: "aplicarFiltroCliente" })}
-        ${alvo ? `<button style="font-size:.74rem;font-weight:700;color:var(--framboesa);
-          text-decoration:underline;margin-top:.3rem" onclick="aplicarFiltroCliente(null,'')">
-          limpar filtro</button>` : ""}
+      <div style="flex:1;min-width:12rem;max-width:22rem;margin-left:auto">
+        <label class="rotulo" for="filtro-cliente">Cliente</label>
+        <div style="display:flex;gap:.35rem;align-items:center">
+          <div style="flex:1">${campoComLista("filtro-cliente", { valor: alvo, placeholder: "Todos",
+            opcoes: nomes, aoEscolher: "aplicarFiltroCliente" })}</div>
+          ${alvo ? `<button class="back-btn" style="box-shadow:none;flex-shrink:0" aria-label="Limpar filtro"
+            onclick="aplicarFiltroCliente(null,'')">✕</button>` : ""}
+        </div>
       </div>
     </section>
 
     ${S.admin.novoPedido ? vFormularioPedido() : ""}
 
     <div class="chips" role="tablist" aria-label="Filtrar pedidos">
-      ${abas.map(([id, rot]) => `<button class="chip" role="tab" aria-selected="${aba === id}"
-        onclick="S.adminFiltro='${id}';render()">${rot}</button>`).join("")}
+      ${abas.map(([id, rot, n]) => `<button class="chip" role="tab" aria-selected="${aba === id}"
+        onclick="S.adminFiltro='${id}';render()">${rot} <small>${n}</small></button>`).join("")}
     </div>
 
     ${filtrada.length === 0
-      ? `<p class="muted" style="font-size:.875rem">
-           Nenhum pedido nesta aba${alvo ? ` para ${esc(alvo)}` : ""}.</p>`
-      : `<div style="display:flex;flex-direction:column;gap:.75rem">
-          ${filtrada.map(vCardPedido).join("")}
-        </div>`}
+      ? `<p class="muted" style="font-size:.875rem;text-align:center;padding:2rem 0">Nenhum pedido aqui.</p>`
+      : `<div class="ped-lista card">${filtrada.map(vCardPedido).join("")}</div>`}
   </div>`;
 }
 /* ---------- Render ---------- */
@@ -6095,7 +6143,7 @@ function notificarPedidoSenha(p, qtd){
 }
 async function verPedidosSenha(){
   document.getElementById("toast-slot").innerHTML = "";
-  S.admin.subClientes = "ativos";
+  S.admin.subClientes = "lista";
   if (S.view !== "admin") nav("admin");
   await abrirAdmin("clientes");
   document.getElementById("senhas")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -6407,9 +6455,6 @@ async function zerarTodoEstoque(){
 function vGerenciarSetores(){
   return `<section class="card" style="padding:1.25rem" aria-labelledby="ger-setores">
     <h2 id="ger-setores" class="display" style="font-size:1.1rem;font-weight:700">Setores da empresa</h2>
-    <p class="muted" style="font-size:.8rem;margin-top:.25rem">
-      São as opções sugeridas nos campos de setor, na loja e aqui no painel.
-      Remover um setor não altera quem já está cadastrado nele.</p>
 
     <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem">
       ${SETORES.map((x, i) => `<span class="setor-tag" style="cursor:default;display:inline-flex;
@@ -6735,9 +6780,6 @@ function vLucroPeriodo(){
   return `<div style="display:flex;flex-direction:column;gap:1rem">
     <section class="card" style="padding:1.25rem">
       <h2 class="display" style="font-size:1.1rem;font-weight:700">Lucro por período</h2>
-      <p class="muted" style="font-size:.8rem;margin-top:.25rem">
-        Os preços mudam com o tempo. Crie um período para cada fase; os valores
-        dos ingredientes são lançados na receita de cada sabor.</p>
 
       <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem">
         ${periodos.map(p => `<button class="chip" aria-selected="${p.id === S.admin.periodoAberto}"
@@ -6797,10 +6839,7 @@ function vLucroPeriodo(){
           <dt>${sb.cones}× ${esc(sb.nome)}
             <span class="muted">(${reais(sb.custo_unitario)} cada)</span></dt>
           <dd>${reais(sb.custo_total)}</dd></div>`).join("")}
-      </dl>` : ""}
-
-      <p class="muted" style="font-size:.75rem;margin-top:.9rem">
-        O custo vem das receitas, que ficam no card de cada sabor, na aba Produtos.</p>`}
+      </dl>` : ""}`}
     </section>`}
   </div>`;
 }
@@ -6812,7 +6851,7 @@ function vAdminProdutos(){
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem">
       <div>
         <h1 class="display" style="font-size:1.5rem;font-weight:900">Produtos e estoque</h1>
-        <p class="muted" style="font-size:.875rem">Total no estoque hoje: <strong>${total} cones</strong> — é esse número que aparece no topo da loja.</p>
+        <p class="muted" style="font-size:.875rem"><strong>${total} cones</strong> em estoque hoje</p>
       </div>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap">
         <button class="btn btn-primary" onclick="S.admin.novoSabor=!S.admin.novoSabor;render()">
@@ -6842,9 +6881,6 @@ function vAdminProdutos(){
         <button class="btn btn-primary" style="min-height:2.2rem;padding:.3rem .9rem;font-size:.78rem"
           onclick="criarSabor()">Criar sabor</button>
       </div>
-      <p class="muted" style="font-size:.72rem;margin-top:.5rem">
-        O sabor nasce com estoque zero, visível na loja e marcado como novidade.
-        A foto e a receita você adiciona no card dele.</p>
     </section>`}
 
     <div style="display:flex;flex-direction:column;gap:.75rem">
@@ -6960,9 +6996,6 @@ function vAdminProdutos(){
         </div>`;
       }).join("")}
     </div>
-    <p class="muted" style="font-size:.75rem">
-      Toda alteração é salva no banco na hora e já vale para os clientes. O preço do pedido é sempre
-      recalculado no servidor — pedidos antigos guardam o valor da época e não mudam.</p>
   </div>`;
 }
 
@@ -7068,8 +7101,6 @@ function vAdminAvaliacoes(){
   return `<div style="display:flex;flex-direction:column;gap:1rem">
     <div>
       <h1 class="display" style="font-size:1.5rem;font-weight:900">Avaliações</h1>
-      <p class="muted" style="font-size:.875rem">
-        Só quem comprou e recebeu consegue avaliar. Nada aparece na loja antes de você aprovar.</p>
     </div>
 
     <div class="chips" role="tablist" aria-label="Filtrar avaliações">
@@ -7077,10 +7108,9 @@ function vAdminAvaliacoes(){
         onclick="S.admin.abaAvaliacao='${id}';render()">${rot}</button>`).join("")}
     </div>
 
-    ${atual === "lixeira" ? `<p class="muted" style="font-size:.78rem">
-      As avaliações ficam aqui por 48 horas e depois somem sozinhas. Dá para restaurar antes disso —
-      elas voltam para a fila de aprovação.
-      <button style="font-weight:700;text-decoration:underline" onclick="limparLixeira()">Esvaziar agora</button></p>` : ""}
+    ${atual === "lixeira" ? `<p class="muted" style="font-size:.78rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+      Apagadas em definitivo após 48 h
+      <button class="ped-btn perigo" onclick="limparLixeira()">Esvaziar agora</button></p>` : ""}
 
     ${lista.length === 0
       ? `<p class="muted" style="font-size:.875rem">${vazio}</p>`
@@ -7105,13 +7135,11 @@ function vAdminSugestoes(){
   return `<div style="display:flex;flex-direction:column;gap:1rem">
     <div>
       <h1 class="display" style="font-size:1.5rem;font-weight:900">Sugestões dos clientes</h1>
-      <p class="muted" style="font-size:.875rem">O que pediram na seção “Tem alguma sugestão?” da loja.</p>
     </div>
     ${S.admin.sugestoes.length===0
       ? `<div class="card" style="padding:3rem 1.5rem;text-align:center">
           <p style="font-size:2.5rem" aria-hidden>💡</p>
           <p class="display" style="margin-top:.5rem;font-weight:900">Nenhuma sugestão ainda</p>
-          <p class="muted" style="margin-top:.25rem;font-size:.875rem">Elas aparecem aqui assim que um cliente enviar.</p>
         </div>`
       : `<div style="display:flex;flex-direction:column;gap:.75rem">
           ${S.admin.sugestoes.map(g=>`<div class="card" style="padding:1rem">
@@ -7500,13 +7528,24 @@ async function excluirCompraFicha(id){
   if (error){ avisarErro(error, "excluir o pedido da ficha"); return; }
   await carregarAdmin(); render();
 }
-function abrirFicha(id){
-  S.admin.fichaAberta = S.admin.fichaAberta === id ? null : id;
+function abrirFicha(id){ alternarCliente("f:" + id); }
+function alternarCliente(chave){
+  S.admin.clienteAberto = S.admin.clienteAberto === chave ? null : chave;
+  S.admin.clienteEditando = null; S.admin.fichaEditando = null;
   render();
 }
-function verTodosPedidos(id){
-  S.admin.pedidosExpandidos[id] = !S.admin.pedidosExpandidos[id];
+function verPedidosDe(nome){
+  S.adminTab = "pedidos"; S.adminFiltro = "todos";
+  S.admin.filtroCliente = nome;
   render();
+  scrollTo({ top: 0, behavior: "instant" });
+}
+function filtrarClientes(texto){
+  const t = semAcentoMin(texto || "");
+  S.admin.buscaCliente = texto;
+  document.querySelectorAll("[data-busca]").forEach(el => {
+    el.hidden = !!t && !el.dataset.busca.includes(t);
+  });
 }
 async function desvincularFicha(fichaId){
   const f = S.admin.fichas.find(x => x.id === fichaId);
@@ -7586,285 +7625,128 @@ async function excluirCliente(id, forcar = false){
 
 /* Status de um pedido antigo, deduzido das datas registradas.
    Sem data de pagamento, o pedido nunca passa de "Entregue". */
-function statusAntigo(c){
-  if (c.data_pagamento) return "Pagamento concluído";
-  if (c.data_entrega)   return "Entregue";
-  return "Pedido feito";
+/* Rascunho da edição do cartão: os botões mudam o cartão na tela
+   na hora; só grava quando você salva. */
+function mudarCartao(id, campo, delta){
+  const c = S.admin.clientes.find(x => x.id === id);
+  if (!c) return;
+  const r = S.admin.rascCartao?.id === id ? S.admin.rascCartao
+    : { id, carimbos: c.carimbos || 0, fora: c.brindes_usados_fora || 0 };
+  r[campo] = Math.max(r[campo] + delta, 0);
+  S.admin.rascCartao = r;
+  verCartaoCliente(id);
 }
 
-/* Junta o que veio da ficha com o que foi pedido na plataforma. */
-function historicoCompleto(clienteId){
-  const ficha = S.admin.fichas.find(f => f.vinculado_a === clienteId);
-  const antigos = ficha
-    ? S.admin.compras.filter(c => c.pre_cliente_id === ficha.id).map(c => ({
-        origem: "ficha",
-        data: c.data_entrega || c.data_pagamento || c.criado_em,
-        cones: c.quantidade,
-        itens: Array.isArray(c.itens) && c.itens.length
-          ? c.itens.map(i => `${i.quantidade}× ${i.sabor}`).join(", ")
-          : (c.sabores || `${c.quantidade} cone(s)`),
-        status: statusAntigo(c),
-        entrega: c.data_entrega, pagamento: c.data_pagamento,
-        numero: null, total: null,
-      }))
-    : [];
-
-  const meus = S.pedidos.filter(p => p.clienteId === clienteId).map(p => ({
-    origem: "plataforma",
-    data: p.criadoEm,
-    cones: p.itens.reduce((n, i) => n + i.q, 0),
-    itens: p.itens.map(i => `${i.q}× ${i.nome}`).join(", "),
-    status: p.status,
-    entrega: null, pagamento: null,
-    numero: p.numero, total: p.total,
-  }));
-
-  return [...antigos, ...meus].sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0));
+function descartarCartao(id){
+  S.admin.rascCartao = null;
+  verCartaoCliente(id);
 }
 
-async function ajustarBrindesFora(id){
-  const campo = document.getElementById("bf-" + id);
-  const valor = parseInt(campo.value, 10);
-  if (!Number.isFinite(valor) || valor < 0){ alert("Informe um número igual ou maior que zero."); return; }
-  const { error } = await sb.rpc("ajustar_brindes_fora", { p_cliente: id, p_quantidade: valor });
-  if (error){ avisarErro(error, "ajustar os brindes já usados"); return; }
+async function salvarCartao(id){
+  const r = S.admin.rascCartao;
+  const c = S.admin.clientes.find(x => x.id === id);
+  if (!r || r.id !== id || !c) return;
+  if (r.carimbos !== (c.carimbos || 0)){
+    const { error } = await sb.rpc("ajustar_carimbos", { p_cliente: id, p_total: r.carimbos });
+    if (error){ avisarErro(error, "ajustar os carimbos"); return; }
+  }
+  if (r.fora !== (c.brindes_usados_fora || 0)){
+    const { error } = await sb.rpc("ajustar_brindes_fora", { p_cliente: id, p_quantidade: r.fora });
+    if (error){ avisarErro(error, "ajustar os brindes"); return; }
+  }
+  S.admin.rascCartao = null;
   await carregarAdmin();
   render();
-  verCliente(id);
+  verCartaoCliente(id);
+  avisoRapido("Cartão atualizado");
 }
 
-async function ajustarCarimbos(id){
-  const campo = document.getElementById("cr-" + id);
-  const valor = parseInt(campo.value, 10);
-  if (!Number.isFinite(valor) || valor < 0){ alert("Informe um número igual ou maior que zero."); return; }
-  const { error } = await sb.rpc("ajustar_carimbos", { p_cliente: id, p_total: valor });
-  if (error){ avisarErro(error, "ajustar os carimbos"); return; }
-  await carregarAdmin();
-  render();
-  verCliente(id);
+function modalCartao({ nome, carimbos, pendentes, cartaoHtml, editor = "", tipo, ref, enviar = true }){
+  const prog = progressoCartoes(carimbos);
+  document.getElementById("modal-slot").innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this){S.admin.rascCartao=null;fecharModal()}">
+      <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="cartao-tit" style="max-width:34rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:.75rem">
+          <div>
+            <h2 id="cartao-tit" class="display" style="font-size:1.2rem;font-weight:900">${esc(nome)}</h2>
+            <p class="muted" style="font-size:.8rem;margin-top:.1rem">
+              ${carimbos} carimbo${carimbos === 1 ? "" : "s"} · ${prog.completos} cartão${prog.completos === 1 ? "" : "ões"} completo${prog.completos === 1 ? "" : "s"}
+              ${pendentes > 0 ? ` · <strong style="color:#B4590F">🎁 ${pendentes} brinde${pendentes > 1 ? "s" : ""} a receber</strong>` : ""}</p>
+          </div>
+          <button class="back-btn" style="box-shadow:none" aria-label="Fechar"
+            onclick="S.admin.rascCartao=null;fecharModal()">✕</button>
+        </div>
+        <div style="margin-top:1rem">${cartaoHtml}</div>
+        ${editor}
+        <div style="display:${enviar ? "flex" : "none"};gap:.5rem;margin-top:1rem">
+          <button class="btn btn-primary" style="flex:1;white-space:nowrap" onclick="compartilharCartao('${tipo}','${ref}')">
+            Enviar no WhatsApp</button>
+          <button class="btn btn-ghost" onclick="copiarCartao('${tipo}','${ref}')">Copiar imagem</button>
+        </div>
+      </div>
+    </div>`;
 }
 
-/* O cartão fidelidade de um cliente, visto pelo administrador.
-   Fica só aqui: o cliente continua vendo apenas o próprio. */
-/* Cartão de quem só tem ficha, sem conta no site.
-   Os carimbos vêm dos cones do histórico; os brindes já dados,
-   dos cones que você marcou como brinde nos pedidos. */
 function verCartaoFicha(fichaId){
   if (!Seguranca.ehAdmin()) return;
   const f = S.admin.fichas.find(x => x.id === fichaId);
   if (!f) return;
-
-  const compras = S.admin.compras.filter(c => c.pre_cliente_id === fichaId && !c.cancelado);
-  const brindes = compras.reduce((n, c) => n + (c.cones_brinde || 0), 0);
-  const carimbos = compras.reduce((n, c) =>
-    n + Math.max((c.quantidade || 0) - (c.cones_brinde || 0), 0), 0);
-
-  const prog = progressoCartoes(carimbos);
-  const nivel = nivelDe(prog.completos);
-  const guardado = (S.admin.descontosFicha || [])
-    .filter(d => d.pre_cliente_id === fichaId)
-    .reduce((n, d) => n + d.percentual, 0);
-
-  document.getElementById("modal-slot").innerHTML = `
-    <div class="modal-overlay" onclick="if(event.target===this)fecharModal()">
-      <div class="modal card" role="dialog" aria-modal="true" style="max-width:34rem">
-        <div style="display:flex;justify-content:space-between;align-items:start;gap:.75rem">
-          <div>
-            <h2 class="display" style="font-size:1.2rem;font-weight:900">
-              Cartão de ${esc(f.nome)}</h2>
-            <p class="muted" style="font-size:.78rem;margin-top:.15rem">
-              Ficha sem conta no site · ${carimbos} carimbo(s) ·
-              ${prog.completos} cartão(ões) completo(s) · ${brindes} brinde(s) usado(s)
-              ${prog.completos > brindes
-                ? ` · <strong style="color:#B4590F">tem brinde a receber</strong>` : ""}</p>
-          </div>
-          <button class="back-btn" style="box-shadow:none" aria-label="Fechar"
-            onclick="fecharModal()">✕</button>
-        </div>
-
-        <div style="margin-top:1rem">
-          ${cartaoFidelidade(prog.passouDoFim ? nivel.meta : prog.noAtual,
-                             f.nome, Math.min(prog.completos, NIVEIS.length - 1), f.genero)}
-        </div>
-
-        <p class="muted" style="font-size:.78rem;text-align:center;margin-top:.75rem">
-          ${prog.passouDoFim
-            ? "🏆 Completou todos os cartões."
-            : `Faltam <strong style="color:var(--cacau)">${nivel.meta - prog.noAtual}</strong>
-               carimbo(s) para fechar o cartão ${esc(tituloNivel(nivel, f.genero))}.`}
-          ${guardado > 0 ? `<br><strong style="color:var(--pistache)">
-            ${Math.min(guardado, 100)}% de desconto guardado.</strong>` : ""}
-        </p>
-
-        <p class="muted" style="font-size:.72rem;text-align:center;margin-top:.75rem">
-          Quando esta pessoa criar conta com o mesmo WhatsApp, o cartão passa
-          automaticamente para o perfil dela.</p>
-
-        <div style="display:flex;gap:.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap">
-          <button class="btn btn-ghost" style="min-height:2.2rem;padding:.3rem .9rem;font-size:.78rem"
-            onclick="fecharModal();abrirFicha('${fichaId}')">← Dados da ficha</button>
-          <button class="btn btn-primary" style="min-height:2.2rem;padding:.3rem .9rem;font-size:.78rem"
-            title="Gera a imagem do cartão e abre o WhatsApp com a mensagem pronta"
-            onclick="compartilharCartao('ficha','${fichaId}')">Compartilhar cartão</button>
-        </div>
-      </div>
-    </div>`;
+  if (f.vinculado_a) return verCartaoCliente(f.vinculado_a);
+  const d = dadosDoCartao("ficha", fichaId);
+  modalCartao({
+    nome: f.nome, carimbos: d.carimbos, pendentes: Math.max(d.completos - d.brindes, 0),
+    cartaoHtml: cartaoFidelidade(d.cheios, f.nome, Math.min(d.completos, NIVEIS.length - 1), f.genero),
+    tipo: "ficha", ref: fichaId,
+  });
 }
 
 function verCartaoCliente(id){
   if (!Seguranca.ehAdmin()) return;
   const c = S.admin.clientes.find(x => x.id === id);
   if (!c) return;
-  const prog = progressoCartoes(c.carimbos);
-  const resgates = S.pedidos.filter(p =>
-    p.clienteId === id && p.brinde > 0 && p.status !== "Cancelado").length;
-
-  document.getElementById("modal-slot").innerHTML = `
-    <div class="modal-overlay" onclick="if(event.target===this)fecharModal()">
-      <div class="modal card" role="dialog" aria-modal="true" style="max-width:34rem">
-        <div style="display:flex;justify-content:space-between;align-items:start;gap:.75rem">
-          <div>
-            <h2 class="display" style="font-size:1.2rem;font-weight:900">
-              Cartão de ${esc(c.nome)}</h2>
-            <p class="muted" style="font-size:.78rem;margin-top:.15rem">
-              ${c.carimbos} carimbo(s) · ${prog.completos} cartão(ões) completo(s) ·
-              ${resgates} brinde(s) usado(s)
-              ${prog.completos > resgates
-                ? ` · <strong style="color:#B4590F">tem brinde a receber</strong>` : ""}</p>
-          </div>
-          <button class="back-btn" style="box-shadow:none" aria-label="Fechar"
-            onclick="fecharModal()">✕</button>
-        </div>
-
-        <div style="margin-top:1rem">
-          ${cartaoFidelidade(prog.passouDoFim ? nivelDe(prog.completos).meta : prog.noAtual,
-                             c.nome, Math.min(prog.completos, NIVEIS.length - 1), c.genero)}
-        </div>
-
-        <p class="muted" style="font-size:.78rem;text-align:center;margin-top:.75rem">
-          ${prog.passouDoFim
-            ? "🏆 Completou todos os cartões."
-            : `Faltam <strong style="color:var(--cacau)">${nivelDe(prog.completos).meta - prog.noAtual}</strong>
-               carimbo(s) para fechar o cartão ${esc(tituloNivel(nivelDe(prog.completos), c.genero))}.`}
-        </p>
-
-        <div style="display:flex;gap:.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap">
-          <button class="btn btn-ghost" style="min-height:2.2rem;padding:.3rem .9rem;font-size:.78rem"
-            onclick="verCliente('${id}')">← Dados do cliente</button>
-          <button class="btn btn-primary" style="min-height:2.2rem;padding:.3rem .9rem;font-size:.78rem"
-            title="Gera a imagem do cartão e abre o WhatsApp com a mensagem pronta"
-            onclick="compartilharCartao('cliente','${id}')">Compartilhar cartão</button>
-        </div>
+  const r = S.admin.rascCartao?.id === id ? S.admin.rascCartao : null;
+  const carimbos = r ? r.carimbos : (c.carimbos || 0);
+  const fora = r ? r.fora : (c.brindes_usados_fora || 0);
+  const mudou = r && (r.carimbos !== (c.carimbos || 0) || r.fora !== (c.brindes_usados_fora || 0));
+  const prog = progressoCartoes(carimbos);
+  const nivel = nivelDe(Math.min(prog.completos, NIVEIS.length - 1));
+  const passo = (campo, valor, rotulo) => `<div class="cartao-passo">
+      <span class="rotulo">${rotulo}</span>
+      <div class="stepper">
+        <button type="button" aria-label="${rotulo}: menos um" onclick="mudarCartao('${id}','${campo}',-1)"
+          ${valor <= 0 ? "disabled" : ""}>−</button>
+        <span aria-live="polite">${valor}</span>
+        <button type="button" aria-label="${rotulo}: mais um" onclick="mudarCartao('${id}','${campo}',1)">+</button>
       </div>
     </div>`;
+
+  modalCartao({
+    nome: c.nome, carimbos,
+    pendentes: r ? brindesDaConta(c, carimbos, fora) : brindesDaConta(c),
+    cartaoHtml: cartaoFidelidade(prog.passouDoFim ? nivel.meta : prog.noAtual,
+                                 c.nome, Math.min(prog.completos, NIVEIS.length - 1), c.genero),
+    editor: `<div class="cartao-editor">
+        ${passo("carimbos", carimbos, "Carimbos")}
+        ${passo("fora", fora, "Brindes fora do site")}
+        ${mudou ? `<div style="display:flex;gap:.4rem;margin-left:auto;align-self:end">
+          <button class="ped-btn" onclick="descartarCartao('${id}')">Desfazer</button>
+          <button class="btn btn-primary" style="min-height:2.25rem;padding:.25rem 1rem;font-size:.78rem"
+            onclick="salvarCartao('${id}')">Salvar</button>
+        </div>` : ""}
+      </div>`,
+    tipo: "cliente", ref: id, enviar: !mudou,
+  });
 }
 
+/* Os dados de uma conta abrem na própria lista de clientes. */
 function verCliente(id){
-  const c = S.admin.clientes.find(x => x.id === id);
-  if (!c) return;
-  const ficha = S.admin.fichas.find(f => f.vinculado_a === id);
-  const hist = historicoCompleto(id);
-  const dataBr = d => d ? new Date(String(d).length <= 10 ? d + "T12:00" : d)
-                            .toLocaleDateString("pt-BR") : "—";
-  /* Cadastro com hora: o banco sempre guardou o instante completo,
-     a tela é que mostrava só o dia. Vale para as contas antigas também. */
-  const dataHoraBr = d => {
-    if (!d) return "—";
-    const x = new Date(d);
-    if (isNaN(x)) return "—";
-    // fuso fixo de São Paulo: a hora não muda conforme o aparelho
-    return x.toLocaleString("pt-BR", { day:"2-digit", month:"2-digit", year:"numeric",
-                                       hour:"2-digit", minute:"2-digit",
-                                       timeZone:"America/Sao_Paulo" });
-  };
-
-  document.getElementById("modal-slot").innerHTML = `
-    <div class="modal-overlay" onclick="if(event.target===this)fecharModal()">
-      <div class="modal card" role="dialog" aria-modal="true" style="max-width:30rem">
-        <div style="display:flex;justify-content:space-between;align-items:start;gap:.75rem">
-          <div style="display:flex;gap:.75rem;align-items:center">
-            ${avatarHtml(c.nome, null)}
-            <div>
-              <h2 class="display" style="font-size:1.2rem;font-weight:900">${esc(c.nome)}</h2>
-              ${c.setor?`<p class="muted" style="font-size:.78rem">📍 ${esc(c.setor)}</p>`:""}
-            </div>
-          </div>
-          <button class="back-btn" style="box-shadow:none" aria-label="Fechar" onclick="fecharModal()">✕</button>
-        </div>
-
-        <dl class="linhas" style="margin-top:1rem">
-          <div><dt class="muted">WhatsApp</dt><dd>${esc(c.telefone || "—")}</dd></div>
-          <div><dt class="muted">E-mail</dt><dd>${esc(c.email || "—")}</dd></div>
-          <div><dt class="muted">Cadastro</dt><dd>${dataHoraBr(c.criado_em)}</dd></div>
-          <div><dt class="muted">Total gasto</dt><dd>${reais(c.total_gasto_centavos)}</dd></div>
-          <div><dt class="muted">Origem</dt>
-            <dd>${c.veio_de_pre_cadastro ? "Ficha " + esc(ficha?.nome || "") : "Cadastro próprio"}</dd></div>
-        </dl>
-
-        <div style="background:var(--chantilly-esc);border-radius:.7rem;padding:.7rem;margin-top:.9rem">
-          <p style="font-weight:700;font-size:.8rem">Carimbos de fidelidade</p>
-          <p class="muted" style="font-size:.72rem;margin-top:.15rem">
-            Ajustar aqui define o saldo exato. O histórico de movimentos é preservado.</p>
-          ${(() => {
-            const ligadas = S.admin.fichas.filter(x => x.vinculado_a === id);
-            if (!ligadas.length) return "";
-            return `<p class="muted" style="font-size:.72rem;margin-top:.5rem">
-              Ficha(s) ligada(s): ${ligadas.map(x => `${esc(x.nome)}
-                <button style="color:var(--framboesa);font-weight:700;text-decoration:underline"
-                  onclick="desvincularFicha('${x.id}')">desvincular</button>`).join(" · ")}</p>`;
-          })()}
-          <div style="display:flex;gap:.4rem;align-items:center;margin-top:.5rem">
-            <input id="cr-${id}" class="field" type="number" min="0" value="${c.carimbos}"
-              style="width:6rem;padding:.4rem .6rem">
-            <button class="btn btn-primary" style="min-height:2.1rem;padding:.25rem .9rem;font-size:.75rem"
-              onclick="ajustarCarimbos('${id}')">Definir</button>
-            <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .8rem;font-size:.74rem"
-              onclick="verCartaoCliente('${id}')">Ver cartão</button>
-            <span class="muted" style="font-size:.72rem">
-              ${c.cartoes_completos ?? progressoCartoes(c.carimbos).completos} cartão(ões) completo(s) ·
-              ${c.brindes_usados ?? 0} brinde(s) usado(s)
-              ${c.tem_brinde ? ` · <strong style="color:#B4590F">tem brinde a receber</strong>` : ""}</span>
-          </div>
-
-          <p class="muted" style="font-size:.72rem;margin-top:.8rem;padding-top:.6rem;
-            border-top:1px solid rgb(62 39 35/.1)">
-            <strong style="color:var(--cacau)">Brindes entregues antes do site</strong><br>
-            Se você já deu cones grátis para esta pessoa no cartão de papel, informe aqui.
-            Sem isso, o sistema oferece o brinde de novo.</p>
-          <div style="display:flex;gap:.4rem;align-items:center;margin-top:.4rem">
-            <input id="bf-${id}" class="field" type="number" min="0"
-              value="${c.brindes_usados_fora ?? 0}" style="width:6rem;padding:.4rem .6rem">
-            <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .9rem;font-size:.75rem"
-              onclick="ajustarBrindesFora('${id}')">Salvar</button>
-          </div>
-        </div>
-
-        <p style="font-weight:700;font-size:.85rem;margin-top:1rem">
-          Histórico de pedidos <span class="muted" style="font-weight:400">(${hist.length})</span></p>
-        ${hist.length === 0
-          ? `<p class="muted" style="font-size:.78rem;margin-top:.3rem">Nenhum pedido registrado.</p>`
-          : `<ul style="list-style:none;margin-top:.5rem;display:flex;flex-direction:column;gap:.4rem">
-              ${hist.map(h => `<li style="background:var(--chantilly);border-radius:.6rem;padding:.55rem .7rem">
-                <div style="display:flex;justify-content:space-between;gap:.5rem;align-items:center">
-                  <span style="font-size:.8rem;font-weight:700">
-                    ${h.numero ? "Pedido #" + h.numero : "Pedido anterior"}
-                    ${h.origem === "ficha"
-                      ? `<span class="badge b-classico" style="margin-left:.3rem;font-size:.62rem">da ficha</span>`
-                      : ""}
-                  </span>
-                  <span class="status st-${String(h.status).replace(/ /g,"_")}"
-                    style="font-size:.66rem">${h.status}</span>
-                </div>
-                <p style="font-size:.76rem;margin-top:.2rem">${h.cones} cone(s) · ${esc(h.itens)}</p>
-                <p class="muted" style="font-size:.7rem;margin-top:.15rem">
-                  ${h.origem === "ficha"
-                    ? `entrega ${dataBr(h.entrega)} · pagamento ${h.pagamento ? dataBr(h.pagamento) : "pendente"}`
-                    : `${dataBr(h.data)}${h.total != null ? " · " + reais(h.total) : ""}`}
-                </p>
-              </li>`).join("")}
-            </ul>`}
-      </div>
-    </div>`;
+  fecharModal();
+  S.adminTab = "clientes";
+  S.admin.filtroTipoCliente = "todos";
+  S.admin.subClientes = "lista";
+  S.admin.clienteAberto = "c:" + id;
+  render();
+  document.querySelector(`[data-cliente="c:${id}"]`)?.scrollIntoView({ block: "center" });
 }
 
 /* Junta tudo que foi digitado como setor e separa o que não está na lista. */
@@ -8007,9 +7889,6 @@ function vImportacao(){
         </table>
       </div>
 
-      <p class="muted" style="font-size:.72rem;margin-top:.5rem">
-        Clientes que ainda não existem viram fichas novas, sem telefone.
-        Se o nome bater com uma conta ativa, a ficha já nasce vinculada a ela.</p>
 
       <div style="display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap">
         <button class="btn btn-primary" ${imp.importando ? "disabled" : ""}
@@ -8033,391 +7912,264 @@ function vImportacao(){
   </div>`;
 }
 
+/* Contas do site e fichas do painel numa lista só, com uma etiqueta
+   dizendo qual é qual. Ficha ligada a uma conta aparece dentro da conta. */
+function itensClientes(){
+  const contas = S.admin.clientes.map(c => {
+    const apelidos = S.admin.fichas
+      .filter(f => f.vinculado_a === c.id && semAcentoMin(f.nome) !== semAcentoMin(c.nome))
+      .map(f => f.nome);
+    return { tipo: "conta", chave: "c:" + c.id, id: c.id, nome: c.nome, tel: c.telefone, setor: c.setor,
+             apelidos, carimbos: c.carimbos || 0, brindes: brindesDaConta(c), recusas: 0, dados: c };
+  });
+  const fichas = S.admin.fichas.filter(f => !f.vinculado_a).map(f => {
+    const d = dadosDoCartao("ficha", f.id);
+    return { tipo: "ficha", chave: "f:" + f.id, id: f.id, nome: f.nome, tel: f.telefone, setor: f.setor,
+             apelidos: [], carimbos: d.carimbos, brindes: Math.max(d.completos - d.brindes, 0),
+             recusas: f.recusas || 0, dados: f };
+  });
+  return [...contas, ...fichas].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+}
+
+function vLinhaCliente(it){
+  const aberto = S.admin.clienteAberto === it.chave;
+  const prog = progressoCartoes(it.carimbos);
+  const nivel = nivelDe(Math.min(prog.completos, NIVEIS.length - 1));
+  const noCartao = prog.passouDoFim ? nivel.meta : prog.noAtual;
+  const busca = semAcentoMin([it.nome, ...it.apelidos, it.tel || "", it.setor || ""].join(" "));
+  const meta = [
+    it.tel ? esc(mascaraTelefone(it.tel)) : "",
+    it.setor ? esc(it.setor) : "",
+    it.apelidos.length ? "ficha: " + it.apelidos.map(esc).join(", ") : "",
+  ].filter(Boolean).join(" · ");
+
+  return `<article class="ped-linha ${aberto ? "aberta" : ""}" data-cliente="${it.chave}" data-busca="${esc(busca)}">
+    <div class="ped-topo">
+      <button class="ped-abrir cli-abrir" aria-expanded="${aberto}" onclick="alternarCliente('${it.chave}')">
+        ${avatarHtml(it.nome, null)}
+        <span class="ped-quem">
+          <span class="ped-nome"><span class="cli-n">${esc(it.nome)}</span>
+            <span class="tag-cli ${it.tipo}">${it.tipo === "conta" ? "Conta" : "Ficha"}</span>
+            ${it.recusas ? `<span class="tag-cli alerta" title="Recusou o vínculo com a ficha">recusou</span>` : ""}</span>
+          <span class="ped-meta">${meta || "&nbsp;"}</span>
+        </span>
+        <span class="cli-cartao">
+          <span class="cli-barra" aria-hidden="true"><span style="width:${Math.round(noCartao / nivel.meta * 100)}%"></span></span>
+          <span>${noCartao}/${nivel.meta}${it.brindes > 0 ? ` <b title="Brinde a receber">🎁</b>` : ""}</span>
+        </span>
+      </button>
+      <div class="ped-acoes">
+        <button class="ped-btn" onclick="${it.tipo === "conta" ? `verCartaoCliente('${it.id}')` : `verCartaoFicha('${it.id}')`}">Cartão</button>
+      </div>
+    </div>
+    ${aberto ? `<div class="ped-corpo cli-corpo">
+      ${it.tipo === "conta" ? vDetalheConta(it.dados) : vDetalheFicha(it.dados)}</div>` : ""}
+  </article>`;
+}
+
+function vDetalheConta(c){
+  const id = c.id;
+  if (S.admin.clienteEditando === id) return `<div class="form-linha">
+      <label>Nome<input id="cl-nome-${id}" class="field" value="${esc(c.nome)}"></label>
+      <label>WhatsApp<input id="cl-tel-${id}" class="field" type="tel" maxlength="16" value="${esc(c.telefone || "")}"
+        oninput="aoDigitarTelefone(this)"></label>
+      <label>E-mail<input id="cl-mail-${id}" class="field" value="${esc(c.email || "")}"></label>
+      <label>Setor<input id="cl-setor-${id}" class="field" value="${esc(c.setor || "")}"></label>
+      <label>Trato no cartão<select id="cl-genero-${id}" class="field">
+        <option value="" ${!c.genero ? "selected" : ""}>Neutro</option>
+        <option value="m" ${c.genero === "m" ? "selected" : ""}>Masculino</option>
+        <option value="f" ${c.genero === "f" ? "selected" : ""}>Feminino</option></select></label>
+      <div class="ped-rodape" style="flex-basis:100%">
+        <button class="ped-btn" onclick="editarCliente('${id}')">Cancelar</button>
+        <button class="btn btn-primary" style="min-height:2.25rem;padding:.25rem 1rem;font-size:.78rem"
+          onclick="salvarCliente('${id}')">Salvar</button>
+      </div>
+    </div>`;
+
+  const cadastro = c.criado_em ? new Date(c.criado_em).toLocaleString("pt-BR", { day:"2-digit", month:"2-digit",
+    year:"numeric", hour:"2-digit", minute:"2-digit", timeZone:"America/Sao_Paulo" }) : "—";
+  const ligadas = S.admin.fichas.filter(x => x.vinculado_a === id);
+  return `<dl class="dados-grade">
+      <div class="dado"><dt>E-mail</dt><dd>${esc(c.email || "—")}</dd></div>
+      <div class="dado"><dt>Cadastro</dt><dd>${cadastro}</dd></div>
+      <div class="dado"><dt>Pedidos</dt><dd>${c.total_pedidos ?? 0}</dd></div>
+      <div class="dado destaque"><dt>Total gasto</dt><dd>${reais(c.total_gasto_centavos || 0)}</dd></div>
+    </dl>
+    <div class="ped-rodape">
+      ${ligadas.map(x => `<button class="ped-btn" onclick="desvincularFicha('${x.id}')">Desvincular ficha ${esc(x.nome)}</button>`).join("")}
+      <button class="ped-btn" data-nome="${esc(c.nome)}" onclick="verPedidosDe(this.dataset.nome)">Ver pedidos</button>
+      <button class="ped-btn" onclick="editarCliente('${id}')">Editar dados</button>
+      <button class="ped-btn perigo" onclick="excluirCliente('${id}')">Excluir</button>
+    </div>`;
+}
+
+function vDetalheFicha(f){
+  const compras = S.admin.compras.filter(c => c.pre_cliente_id === f.id && !c.cancelado);
+  const cones = compras.reduce((n, c) => n + (c.quantidade || 0), 0);
+  const trato = { m: "Masculino", f: "Feminino" }[f.genero] || "Neutro";
+  const guardado = Math.min((S.admin.descontosFicha || []).filter(x => x.pre_cliente_id === f.id)
+    .reduce((n, x) => n + x.percentual, 0), 100);
+
+  if (S.admin.fichaEditando === f.id) return `<div class="form-linha">
+      <label>Nome<input id="fe-nome-${f.id}" class="field" value="${esc(f.nome)}"></label>
+      <label>WhatsApp<input id="fe-tel-${f.id}" class="field" type="tel" maxlength="16"
+        value="${esc(mascaraTelefone(f.telefone || ""))}" oninput="aoDigitarTelefone(this)"></label>
+      <label>Setor${campoComLista(`fe-setor-${f.id}`, { valor: f.setor || "",
+        opcoes: SETORES.map(x => ({ rotulo: x.nome })), permitirNovo: true })}</label>
+      <label>Trato no cartão<select id="fe-genero-${f.id}" class="field">
+        <option value="" ${!f.genero ? "selected" : ""}>Neutro</option>
+        <option value="m" ${f.genero === "m" ? "selected" : ""}>Masculino</option>
+        <option value="f" ${f.genero === "f" ? "selected" : ""}>Feminino</option></select></label>
+      <div class="ped-rodape" style="flex-basis:100%">
+        <button class="ped-btn" onclick="editarFicha('${f.id}')">Cancelar</button>
+        <button class="btn btn-primary" style="min-height:2.25rem;padding:.25rem 1rem;font-size:.78rem"
+          onclick="salvarDadosFicha('${f.id}')">Salvar</button>
+      </div>
+    </div>`;
+
+  return `<dl class="dados-grade">
+      <div class="dado"><dt>Trato no cartão</dt><dd>${trato}</dd></div>
+      <div class="dado"><dt>Pedidos</dt><dd>${compras.length}</dd></div>
+      <div class="dado destaque"><dt>Cones</dt><dd>${cones}</dd></div>
+      ${guardado ? `<div class="dado"><dt>Desconto guardado</dt><dd>${guardado}%</dd></div>` : ""}
+    </dl>
+    ${S.admin.clientes.length ? `<div class="form-linha" style="margin-top:.75rem">
+      <label style="flex:1;min-width:12rem">Vincular a uma conta
+        <select id="vinc-${f.id}" class="field">
+          <option value="">Escolha a conta</option>
+          ${S.admin.clientes.map(c => `<option value="${c.id}">${esc(c.nome)}${c.setor ? " — " + esc(c.setor) : ""}</option>`).join("")}
+        </select></label>
+      <button class="ped-btn" style="align-self:end" onclick="vincularFichaConta('${f.id}')">Vincular</button>
+    </div>` : ""}
+    <div class="ped-rodape">
+      <button class="ped-btn" data-nome="${esc(f.nome)}" onclick="verPedidosDe(this.dataset.nome)">Ver pedidos</button>
+      <button class="ped-btn" onclick="editarFicha('${f.id}')">Editar dados</button>
+      <button class="ped-btn perigo" onclick="excluirFicha('${f.id}')">Excluir</button>
+    </div>`;
+}
+
 function vAdminClientes(){
   if (!S.admin.carregado) return `<p class="muted">Carregando clientes...</p>`;
-  const cadastrados = S.admin.clientes;
-  const semVinculo  = S.admin.fichas.filter(f => !f.vinculado_a);
-  const vinculadas  = S.admin.fichas.filter(f =>  f.vinculado_a);
-  const sub  = S.admin.subClientes || "ativos";
+  const sub  = S.admin.subClientes === "setores" ? "setores" : "lista";
+  const tipo = S.admin.filtroTipoCliente || "todos";
   const fora = setoresForaDaLista();
+  const todos = itensClientes();
+  const lista = tipo === "todos" ? todos : todos.filter(x => x.tipo === tipo);
+  const cheios = S.admin.clientes.filter(c => c.passou_do_ultimo_cartao);
+  const busca = S.admin.buscaCliente || "";
+  const t = semAcentoMin(busca);
 
-  return `<div style="display:flex;flex-direction:column;gap:1.5rem">
-    <div>
+  const alerta = (cor, titulo, itens, id = "") => `<section class="card alerta-adm" ${id ? `id="${id}"` : ""} style="border-left-color:${cor}">
+      <h2 class="display" style="font-size:.95rem;font-weight:800">${titulo}</h2>
+      <ul>${itens}</ul></section>`;
+
+  return `<div style="display:flex;flex-direction:column;gap:1rem">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem">
       <h1 class="display" style="font-size:1.5rem;font-weight:900">Clientes</h1>
-      <p class="muted" style="font-size:.875rem">
-        ${cadastrados.length} com conta ativa · ${semVinculo.length} ficha(s) sem vínculo ·
-        ${vinculadas.length} ficha(s) vinculada(s)
-        ${S.admin.fichas.some(f => f.recusas > 0 && !f.vinculado_a)
-          ? ` · <strong style="color:var(--framboesa)">
-              ${S.admin.fichas.filter(f => f.recusas > 0 && !f.vinculado_a).length} com recusa de vínculo</strong>`
-          : ""}</p>
+      ${sub === "lista" ? `<button class="btn btn-primary" onclick="S.admin.novaFicha=!S.admin.novaFicha;render()"
+        aria-expanded="${!!S.admin.novaFicha}">${S.admin.novaFicha ? "Fechar" : "+ Nova ficha"}</button>` : ""}
     </div>
 
-    ${(() => {
-      const cheios = S.admin.clientes.filter(c => c.passou_do_ultimo_cartao);
-      if (cheios.length === 0) return "";
-      return `<section class="card" style="padding:1rem;border-left:4px solid #E1A314"
-          aria-labelledby="max-cartoes">
-        <h2 id="max-cartoes" class="display" style="font-size:1rem;font-weight:800">
-          🏆 Passaram de todos os cartões (${cheios.length})</h2>
-        <p class="muted" style="font-size:.78rem;margin-top:.2rem">
-          Estas pessoas já completaram os ${NIVEIS.length} níveis (${CARIMBOS_MAXIMOS()} carimbos).
-          Vale criar um cartão novo — é só acrescentar um item na lista NIVEIS do código
-          e atualizar <code>metas_cartoes</code> nas configurações do banco.</p>
-        <ul style="list-style:none;margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.4rem">
-          ${cheios.map(c => `<li class="badge b-classico" style="text-transform:none;font-size:.76rem">
-            ${esc(c.nome)} · ${c.carimbos} carimbos</li>`).join("")}
-        </ul>
-      </section>`;
-    })()}
+    ${S.admin.senhas.length ? alerta("var(--framboesa)", `🔑 Pedidos de nova senha (${S.admin.senhas.length})`,
+      S.admin.senhas.map(p => `<li>
+        <span style="flex:1"><strong>${esc(p.nome || "Cliente")}</strong>
+          <span class="muted"> · ${esc(mascaraTelefone(p.telefone || ""))} · ${new Date(p.criado_em).toLocaleDateString("pt-BR")}</span></span>
+        <a class="ped-btn" style="display:inline-flex;align-items:center"
+          href="https://wa.me/55${esc(digitos(p.telefone || ""))}?text=${encodeURIComponent(
+            `Olá, ${(p.nome || "").split(" ")[0] || "tudo bem"}! Aqui é da Conezyn. Recebemos seu pedido de nova senha. Sua nova senha é: `)}"
+          target="_blank" rel="noopener">WhatsApp</a>
+        <button class="ped-btn" onclick="atenderPedidoSenha('${p.id}')">Resolvido</button>
+      </li>`).join(""), "senhas") : ""}
 
-    ${S.admin.tentativas?.length ? `<section class="card" style="padding:1rem;border-left:4px solid #950007"
-        aria-labelledby="tentativas">
-      <h2 id="tentativas" class="display" style="font-size:1rem;font-weight:800">
-        🔒 Tentativas de abrir o painel (${S.admin.tentativas.length})</h2>
-      <p class="muted" style="font-size:.78rem;margin-top:.2rem">
-        Contas que tentaram entrar aqui sem permissão. Elas não conseguiram acessar dado nenhum —
-        o bloqueio é no banco. Serve para você saber quem andou tentando.</p>
-      <ul style="list-style:none;margin-top:.6rem;display:flex;flex-direction:column;gap:.35rem">
-        ${S.admin.tentativas.map(t => `<li style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
-            background:var(--chantilly);border-radius:.5rem;padding:.45rem .65rem;font-size:.8rem">
-          <strong style="flex:1">${esc(t.nome || "Cliente")}</strong>
-          <span class="muted">${esc(mascaraTelefone(t.telefone || ""))}</span>
-          <span class="muted" style="font-size:.72rem">
-            ${t.vezes}× · última em ${new Date(t.quando).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</span>
-        </li>`).join("")}
-      </ul>
-    </section>` : ""}
+    ${S.admin.tentativas?.length ? alerta("#950007", `🔒 Tentativas de abrir o painel (${S.admin.tentativas.length})`,
+      S.admin.tentativas.map(x => `<li>
+        <strong style="flex:1">${esc(x.nome || "Cliente")}</strong>
+        <span class="muted">${esc(mascaraTelefone(x.telefone || ""))} · ${x.vezes}× · ${
+          new Date(x.quando).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</span>
+      </li>`).join("")) : ""}
 
-    ${S.admin.senhas.length ? `<section class="card" style="padding:1rem;border-left:4px solid var(--framboesa)"
-        aria-labelledby="senhas">
-      <h2 id="senhas" class="display" style="font-size:1rem;font-weight:800">
-        🔑 Pedidos de redefinição de senha (${S.admin.senhas.length})</h2>
-      <p class="muted" style="font-size:.78rem;margin-top:.2rem">
-        Estas pessoas esqueceram a senha. Combine com elas pelo WhatsApp e redefina em
-        Authentication → Users, no painel do Supabase. Depois marque como resolvido aqui.</p>
-      <ul style="list-style:none;margin-top:.6rem;display:flex;flex-direction:column;gap:.4rem">
-        ${S.admin.senhas.map(p => `<li style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
-            background:var(--chantilly);border-radius:.5rem;padding:.45rem .65rem">
-          <span style="flex:1;font-size:.82rem">
-            <strong>${esc(p.nome || "Cliente")}</strong>
-            <span class="muted"> · ${esc(mascaraTelefone(p.telefone || ""))}</span>
-          </span>
-          <span class="muted" style="font-size:.72rem">
-            ${new Date(p.criado_em).toLocaleDateString("pt-BR")}</span>
-          <a class="btn btn-ghost" style="min-height:1.9rem;padding:.15rem .7rem;font-size:.72rem"
-            href="https://wa.me/55${esc(digitos(p.telefone || ""))}?text=${encodeURIComponent(
-              `Olá, ${(p.nome || "").split(" ")[0] || "tudo bem"}! Aqui é da Conezyn. Recebemos seu pedido de nova senha. Sua nova senha é: `)}"
-            target="_blank" rel="noopener">
-            Chamar no WhatsApp</a>
-          <button class="btn btn-primary" style="min-height:1.9rem;padding:.15rem .7rem;font-size:.72rem"
-            onclick="atenderPedidoSenha('${p.id}')">Resolvido</button>
-        </li>`).join("")}
-      </ul>
-    </section>` : ""}
+    ${cheios.length ? alerta("#E1A314", `🏆 Completaram todos os cartões (${cheios.length})`,
+      cheios.map(c => `<li><strong style="flex:1">${esc(c.nome)}</strong>
+        <span class="muted">${c.carimbos} carimbos</span></li>`).join("")) : ""}
 
-    <div class="chips" role="tablist" aria-label="Seções de clientes">
-      ${[["ativos", `Clientes ativos (${cadastrados.length})`],
-         ["fichas", `Clientes da ficha (${S.admin.fichas.length})`],
-         ["setores", `Setores (${SETORES.length}${fora.length ? " + " + fora.length : ""})`]]
-        .map(([id, rot]) => `<button class="chip" role="tab" aria-selected="${sub === id}"
-          onclick="S.admin.subClientes='${id}';render()">${rot}</button>`).join("")}
+    <div class="chips" role="tablist" aria-label="Clientes">
+      ${[["todos", "Todos", todos.length],
+         ["conta", "Conta", todos.filter(x => x.tipo === "conta").length],
+         ["ficha", "Ficha", todos.filter(x => x.tipo === "ficha").length]]
+        .map(([id, rot, n]) => `<button class="chip" role="tab" aria-selected="${sub === "lista" && tipo === id}"
+          onclick="S.admin.subClientes='lista';S.admin.filtroTipoCliente='${id}';render()">${rot} <small>${n}</small></button>`).join("")}
+      <button class="chip" role="tab" aria-selected="${sub === "setores"}"
+        onclick="S.admin.subClientes='setores';render()">Setores <small>${SETORES.length}${fora.length ? "+" + fora.length : ""}</small></button>
     </div>
 
-    ${sub === "ativos" ? `    <section aria-labelledby="c-ativos">
-      <h2 id="c-ativos" class="display" style="font-size:1.1rem;font-weight:700">Contas ativas</h2>
-      ${cadastrados.length === 0
-        ? `<p class="muted" style="margin-top:.5rem;font-size:.875rem">Nenhum cliente se cadastrou ainda.</p>`
-        : `<div style="display:flex;flex-direction:column;gap:.6rem;margin-top:.75rem">
-            ${cadastrados.map(c => {
-              const editando = S.admin.clienteEditando === c.id;
-              return `<div class="card" style="padding:.9rem 1rem">
-              <div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center">
-                ${avatarHtml(c.nome, null)}
-                <div style="flex:1;min-width:10rem">
-                  <p style="font-weight:700">${esc(c.nome)}
-                    ${c.veio_de_pre_cadastro
-                      ? `<span class="badge b-classico" style="margin-left:.35rem">de ficha</span>` : ""}</p>
-                  <p class="muted" style="font-size:.75rem">${esc(c.telefone || "—")}
-                    ${c.setor ? " · 📍 " + esc(c.setor) : ""}</p>
-                  <p class="muted" style="font-size:.72rem">${esc(c.email || "")}</p>
-                </div>
-                <div style="text-align:right;font-size:.78rem">
-                  <p><strong>${c.total_pedidos}</strong> pedido(s)</p>
-                  <p class="muted">${reais(c.total_gasto_centavos)}</p>
-                  <p style="color:var(--pistache);font-weight:700">${c.carimbos} carimbo(s)</p>
-                </div>
-                <div style="display:flex;gap:.35rem;flex-wrap:wrap">
-                  <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .7rem;font-size:.74rem"
-                    onclick="verCliente('${c.id}')">Detalhes</button>
-                  <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .7rem;font-size:.74rem"
-                    onclick="editarCliente('${c.id}')">${editando ? "Fechar" : "Editar"}</button>
-                  <button class="btn" style="background:var(--framboesa);color:#fff;min-height:2.1rem;
-                    padding:.25rem .7rem;font-size:.74rem"
-                    onclick="excluirCliente('${c.id}')">Excluir</button>
-                </div>
-              </div>
-
-              ${editando ? `<div style="border-top:1px solid rgb(62 39 35/.08);margin-top:.75rem;padding-top:.75rem;
-                  display:flex;flex-wrap:wrap;gap:.5rem;align-items:end">
-                <label style="font-size:.72rem;font-weight:600;flex:1.4;min-width:9rem">Nome
-                  <input id="cl-nome-${c.id}" class="field" value="${esc(c.nome)}"
-                    style="padding:.4rem .6rem;display:block;margin-top:.15rem"></label>
-                <label style="font-size:.72rem;font-weight:600;flex:1.2;min-width:9rem">WhatsApp
-                  <input id="cl-tel-${c.id}" class="field" type="tel" maxlength="16" value="${esc(c.telefone || "")}"
-                    oninput="aoDigitarTelefone(this)" style="padding:.4rem .6rem;display:block;margin-top:.15rem"></label>
-                <label style="font-size:.72rem;font-weight:600;flex:1.4;min-width:10rem">E-mail
-                  <input id="cl-mail-${c.id}" class="field" value="${esc(c.email || "")}"
-                    style="padding:.4rem .6rem;display:block;margin-top:.15rem"></label>
-                <label style="font-size:.72rem;font-weight:600;flex:1;min-width:7rem">Setor
-                  <input id="cl-setor-${c.id}" class="field" value="${esc(c.setor || "")}"
-                    style="padding:.4rem .6rem;display:block;margin-top:.15rem"></label>
-                <label style="font-size:.72rem;font-weight:600;min-width:8rem">Trato no cartão
-                  <select id="cl-genero-${c.id}" class="field"
-                    style="padding:.4rem .6rem;display:block;margin-top:.15rem">
-                    <option value="" ${!c.genero?"selected":""}>Neutro (masculino)</option>
-                    <option value="m" ${c.genero==="m"?"selected":""}>Masculino</option>
-                    <option value="f" ${c.genero==="f"?"selected":""}>Feminino</option>
-                  </select></label>
-                <button class="btn btn-primary" style="min-height:2.1rem;padding:.25rem .9rem;font-size:.75rem"
-                  onclick="salvarCliente('${c.id}')">Salvar</button>
-              </div>` : ""}
-            </div>`;
-            }).join("")}
-          </div>`}
-    </section>` : ""}
-
-    ${sub === "fichas" ? `    <section aria-labelledby="c-fichas">
-      <h2 id="c-fichas" class="display" style="font-size:1.1rem;font-weight:700">Fichas que você cadastrou</h2>
-      <p class="muted" style="font-size:.8rem;margin-top:.25rem">
-        Não são usuários. Quando a pessoa criar a conta com o mesmo WhatsApp,
-        o site mostra o nome e o setor para ela confirmar.</p>
-
-      <div class="card" style="padding:1rem;margin-top:.75rem">
-        <p style="font-weight:700;font-size:.85rem">Adicionar uma ficha</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem">
-          <input id="f-nome" class="field" style="flex:2;min-width:9rem" placeholder="Nome completo">
-          <input id="f-tel" class="field" style="flex:1.4;min-width:9rem" type="tel" maxlength="16"
-            placeholder="(11) 9 9999-9999 (opcional)" oninput="aoDigitarTelefone(this)">
-          <span style="flex:1.2;min-width:8rem">${campoComLista("f-setor", {
-            placeholder:"Setor (ex: TI)", opcoes:SETORES.map(x=>({rotulo:x.nome})), permitirNovo:true })}</span>
-          <select id="f-genero" class="field" style="width:auto;min-width:7rem">
-            <option value="">Neutro</option>
-            <option value="m">Masculino</option>
-            <option value="f">Feminino</option>
-          </select>
-          <button class="btn btn-primary" onclick="salvarFicha()">Adicionar</button>
+    ${sub === "lista" ? `
+      ${S.admin.novaFicha ? `<section class="card" style="padding:1rem" aria-label="Nova ficha">
+        <div class="form-linha">
+          <label style="flex:2">Nome<input id="f-nome" class="field"></label>
+          <label>WhatsApp<input id="f-tel" class="field" type="tel" maxlength="16" placeholder="(11) 9 9999-9999"
+            oninput="aoDigitarTelefone(this)"></label>
+          <label>Setor${campoComLista("f-setor", { opcoes: SETORES.map(x => ({ rotulo: x.nome })), permitirNovo: true })}</label>
+          <label style="flex:.7">Trato<select id="f-genero" class="field">
+            <option value="">Neutro</option><option value="m">Masculino</option><option value="f">Feminino</option></select></label>
+          <button class="btn btn-primary" style="align-self:end" onclick="salvarFicha()">Adicionar</button>
         </div>
         <details style="margin-top:.9rem" ${S.admin.importacao ? "open" : ""}>
-          <summary style="cursor:pointer;font-size:.82rem;font-weight:700">
-            📋 Colar pedidos da planilha</summary>
+          <summary style="cursor:pointer;font-size:.82rem;font-weight:700">Colar pedidos da planilha</summary>
           ${vImportacao()}
         </details>
-
-        <details style="margin-top:.9rem">
-          <summary style="cursor:pointer;font-size:.82rem;font-weight:700">Importar vários de uma vez</summary>
-          <p class="muted" style="font-size:.75rem;margin-top:.5rem">
-            Uma pessoa por linha, separando com ponto e vírgula:<br>
-            <code>Maria Silva; (11) 98888-7777; Comercial</code></p>
+        <details style="margin-top:.6rem">
+          <summary style="cursor:pointer;font-size:.82rem;font-weight:700">Importar várias fichas</summary>
           <textarea id="f-lote" rows="5" class="field" style="margin-top:.5rem;resize:vertical"
             placeholder="Maria Silva; (11) 98888-7777; Comercial&#10;Carlos Souza; 11977776666; TI"></textarea>
-          <button class="btn btn-ghost" style="margin-top:.5rem" onclick="importarFichas()">Importar lista</button>
+          <button class="ped-btn" style="margin-top:.5rem" onclick="importarFichas()">Importar</button>
         </details>
-      </div>
+      </section>` : ""}
 
-      ${S.admin.fichas.length === 0
-        ? `<p class="muted" style="margin-top:.75rem;font-size:.875rem">Nenhuma ficha cadastrada ainda.</p>`
-        : `<div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.75rem">
-            ${S.admin.fichas.map(f => vFicha(f)).join("")}
-          </div>`}
-    </section>` : ""}
+      <input class="field" type="search" placeholder="Buscar por nome, WhatsApp ou setor" aria-label="Buscar cliente"
+        value="${esc(busca)}" oninput="filtrarClientes(this.value)">
 
-    ${sub === "setores" ? `${vGerenciarSetores()}
+      ${lista.length === 0
+        ? `<p class="muted" style="font-size:.875rem;text-align:center;padding:2rem 0">Ninguém por aqui ainda.</p>`
+        : `<div class="ped-lista card">${lista.map(it => {
+            const html = vLinhaCliente(it);
+            return t && !semAcentoMin([it.nome, ...it.apelidos, it.tel || "", it.setor || ""].join(" ")).includes(t)
+              ? html.replace("<article ", "<article hidden ") : html;
+          }).join("")}</div>`}
+    ` : `${vGerenciarSetores()}
     ${(() => {
-      const fora = setoresForaDaLista();
       if (fora.length === 0) return "";
       const expandido = S.admin.setoresExpandidos;
       const visiveis = expandido ? fora : fora.slice(0, 6);
-      return `<section class="card" style="padding:1rem;border-left:4px solid #EB791C"
-          aria-labelledby="setores-fora">
-        <h2 id="setores-fora" class="display" style="font-size:1rem;font-weight:800">
-          ⚠️ Setores fora da lista (${fora.length})</h2>
-        <p class="muted" style="font-size:.78rem;margin-top:.2rem">
-          O que foi digitado e não bate com nenhum setor cadastrado. Se algum for válido,
-          vale acrescentar à lista; se for engano, dá para corrigir no cadastro da pessoa.</p>
-        <ul style="list-style:none;margin-top:.7rem;display:flex;flex-direction:column;gap:.35rem">
-          ${visiveis.map(f => `<li style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline;
-              background:var(--chantilly);border-radius:.5rem;padding:.4rem .6rem">
-            <span class="badge b-esgotado" style="text-transform:none;font-size:.74rem">
-              ${esc(f.texto)}</span>
+      return `<section class="card alerta-adm" style="border-left-color:#EB791C" aria-labelledby="setores-fora">
+        <h2 id="setores-fora" class="display" style="font-size:.95rem;font-weight:800">
+          Setores fora da lista (${fora.length})</h2>
+        <ul>
+          ${visiveis.map(f => `<li>
+            <span class="badge b-esgotado" style="text-transform:none;font-size:.74rem">${esc(f.texto)}</span>
             <span style="font-size:.78rem;flex:1">
               ${[...f.pessoas.entries()].map(([nome, origens]) =>
                 `<strong>${esc(nome)}</strong> <span class="muted">(${esc([...origens].join(", "))})</span>`
               ).join(" · ")}
             </span>
-            ${f.ocorrencias > 1 ? `<span class="muted" style="font-size:.72rem">${f.ocorrencias}×</span>` : ""}
-            <span style="display:flex;gap:.3rem;align-items:center">
-              <select id="vs-${fora.indexOf(f)}" class="field"
-                style="padding:.25rem .5rem;font-size:.74rem;width:auto">
+            <span style="display:flex;gap:.3rem;align-items:center;flex-wrap:wrap">
+              <select id="vs-${fora.indexOf(f)}" class="field" style="padding:.25rem .5rem;font-size:.74rem;width:auto">
                 <option value="">Vincular a...</option>
                 ${SETORES.map(x => `<option value="${esc(x.nome)}">${esc(x.nome)}</option>`).join("")}
               </select>
-              <button class="btn btn-primary" style="min-height:1.9rem;padding:.15rem .7rem;font-size:.72rem"
-                onclick="vincularSetor(${fora.indexOf(f)})">Vincular</button>
-              <button class="btn btn-ghost" style="min-height:1.9rem;padding:.15rem .7rem;font-size:.72rem"
-                title="Acrescentar este texto à lista oficial de setores"
-                onclick="registrarSetor(${fora.indexOf(f)})">Registrar</button>
-              <button class="btn" style="background:var(--framboesa);color:#fff;min-height:1.9rem;
-                padding:.15rem .6rem;font-size:.72rem"
-                onclick="apagarSetor(${fora.indexOf(f)})">Excluir</button>
+              <button class="ped-btn" onclick="vincularSetor(${fora.indexOf(f)})">Vincular</button>
+              <button class="ped-btn" onclick="registrarSetor(${fora.indexOf(f)})">Adicionar à lista</button>
+              <button class="ped-btn perigo" onclick="apagarSetor(${fora.indexOf(f)})">Excluir</button>
             </span>
           </li>`).join("")}
         </ul>
-        ${fora.length > 6 ? `<button class="btn btn-ghost"
-          style="margin-top:.5rem;min-height:2rem;padding:.2rem .8rem;font-size:.74rem"
+        ${fora.length > 6 ? `<button class="ped-btn" style="margin-top:.5rem"
           onclick="S.admin.setoresExpandidos=!S.admin.setoresExpandidos;render()">
           ${expandido ? "Mostrar menos" : `Ver todos os ${fora.length}`}</button>` : ""}
       </section>`;
-    })()}` : ""}
+    })()}`}
   </div>`;
 }
 
-/* Um cartão de ficha, com histórico de pedidos e formulário. */
-function vFicha(f){
-  const compras   = S.admin.compras.filter(c => c.pre_cliente_id === f.id);
-  const aberta    = S.admin.fichaAberta === f.id;
-  const editando  = S.admin.fichaEditando === f.id;
-  const dono      = f.vinculado_a ? S.admin.clientes.find(c => c.id === f.vinculado_a) : null;
-  const expandido = !!S.admin.pedidosExpandidos[f.id];
-  const visiveis  = expandido ? compras : compras.slice(0, 5);
-  const cones     = compras.reduce((n, c) => n + (c.quantidade || 0), 0);
-
-  const trato = { m: "Masculino", f: "Feminino" }[f.genero] || "Neutro";
-
-  return `<div class="card" style="padding:.75rem 1rem">
-    <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
-      <div style="flex:1;min-width:0">
-        <p style="font-weight:700;font-size:.9rem">${esc(f.nome)}</p>
-        <p class="muted" style="font-size:.75rem">${esc(mascaraTelefone(f.telefone || "sem WhatsApp"))}
-          ${cones ? ` · 🍦 ${cones} cone(s)` : ""}
-          ${(() => {
-            const d = (S.admin.descontosFicha || []).filter(x => x.pre_cliente_id === f.id);
-            if (!d.length) return "";
-            const soma = Math.min(d.reduce((n, x) => n + x.percentual, 0), 100);
-            return ` · <strong style="color:var(--pistache)">🎫 ${soma}% guardado</strong>`;
-          })()}</p>
-      </div>
-
-      ${f.recusas > 0 && !f.vinculado_a
-        ? `<span class="badge b-esgotado" style="text-transform:none"
-             title="Alguém se cadastrou com este WhatsApp e disse que não era esta pessoa.">
-             ⚠️ recusou ${f.recusas > 1 ? f.recusas + "×" : ""}</span>` : ""}
-
-      ${f.vinculado_a
-        ? `<button class="badge b-classico" style="cursor:pointer" title="Ver a conta vinculada"
-             onclick="verCliente('${f.vinculado_a}')">${esc(dono ? dono.nome : "conta ativa")} ↗</button>
-           <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .7rem;font-size:.74rem"
-             title="Soltar esta ficha da conta, sem apagar nada"
-             onclick="desvincularFicha('${f.id}')">Desvincular</button>`
-        : `<span class="badge b-novo">sem vínculo</span>`}
-
-      <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .8rem;font-size:.75rem"
-        onclick="${f.vinculado_a ? `verCartaoCliente('${f.vinculado_a}')` : `verCartaoFicha('${f.id}')`}"
-        >Ver cartão</button>
-      <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .8rem;font-size:.75rem"
-        onclick="abrirFicha('${f.id}')">${aberta ? "Fechar" : "Detalhes"}</button>
-      <button class="btn" style="background:var(--framboesa);color:#fff;min-height:2.1rem;
-        padding:.25rem .8rem;font-size:.75rem" onclick="excluirFicha('${f.id}')">Excluir</button>
-    </div>
-
-    ${!aberta ? "" : `<div style="border-top:1px solid rgb(62 39 35/.08);margin-top:.75rem;padding-top:.75rem">
-
-      ${editando ? `<div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:end">
-        <label style="font-size:.72rem;font-weight:600;flex:1.5;min-width:9rem">Nome
-          <input id="fe-nome-${f.id}" class="field" value="${esc(f.nome)}"
-            style="padding:.4rem .6rem;display:block;margin-top:.15rem"></label>
-        <label style="font-size:.72rem;font-weight:600;flex:1.2;min-width:9rem">WhatsApp
-          <input id="fe-tel-${f.id}" class="field" type="tel" maxlength="16"
-            value="${esc(mascaraTelefone(f.telefone || ""))}" placeholder="(11) 9 9999-9999"
-            oninput="aoDigitarTelefone(this)"
-            style="padding:.4rem .6rem;display:block;margin-top:.15rem"></label>
-        <label style="font-size:.72rem;font-weight:600;flex:1;min-width:8rem">Setor
-          ${campoComLista(`fe-setor-${f.id}`, { valor: f.setor || "", placeholder:"Ex: TI",
-            opcoes: SETORES.map(x => ({ rotulo: x.nome })), permitirNovo:true })}</label>
-        <label style="font-size:.72rem;font-weight:600;min-width:7rem">Trato no cartão
-          <select id="fe-genero-${f.id}" class="field"
-            style="padding:.4rem .6rem;display:block;margin-top:.15rem">
-            <option value="" ${!f.genero?"selected":""}>Neutro</option>
-            <option value="m" ${f.genero==="m"?"selected":""}>Masculino</option>
-            <option value="f" ${f.genero==="f"?"selected":""}>Feminino</option>
-          </select></label>
-        <button class="btn btn-primary" style="min-height:2.1rem;padding:.25rem .9rem;font-size:.75rem"
-          onclick="salvarDadosFicha('${f.id}')">Salvar</button>
-        <button class="btn btn-ghost" style="min-height:2.1rem;padding:.25rem .8rem;font-size:.75rem"
-          onclick="editarFicha('${f.id}')">Cancelar</button>
-      </div>`
-      : `<dl class="dados-grade">
-          <div class="dado"><dt>Nome</dt><dd>${esc(f.nome)}</dd></div>
-          <div class="dado"><dt>WhatsApp</dt><dd>${esc(mascaraTelefone(f.telefone || "—"))}</dd></div>
-          <div class="dado"><dt>Setor</dt><dd>${esc(f.setor || "—")}</dd></div>
-          <div class="dado"><dt>Trato no cartão</dt><dd>${trato}</dd></div>
-          <div class="dado destaque"><dt>Cones consumidos</dt><dd>${cones}</dd></div>
-          <div class="dado"><dt>Pedidos</dt><dd>${compras.length}</dd></div>
-        </dl>
-        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
-          <button class="btn btn-ghost" style="min-height:2rem;padding:.2rem .8rem;font-size:.74rem"
-            onclick="editarFicha('${f.id}')">Editar dados</button>
-          <button class="btn btn-ghost" style="min-height:2rem;padding:.2rem .8rem;font-size:.74rem"
-            onclick="${f.vinculado_a ? `verCartaoCliente('${f.vinculado_a}')` : `verCartaoFicha('${f.id}')`}"
-            >Ver cartão fidelidade</button>
-        </div>`}
-
-      <p style="font-weight:700;font-size:.8rem;margin-top:1rem">Pedidos</p>
-      ${compras.length === 0
-        ? `<p class="muted" style="font-size:.75rem;margin-top:.25rem">
-             Nenhum pedido. Use a aba <strong>Pedidos</strong> para lançar.</p>`
-        : `<ul style="list-style:none;margin-top:.5rem;display:flex;flex-direction:column;gap:.4rem">
-            ${visiveis.map(c => {
-              const itens = Array.isArray(c.itens) && c.itens.length
-                ? c.itens.map(i => `${i.quantidade}× ${esc(i.sabor)}`).join(", ")
-                : esc(c.sabores || `${c.quantidade} cone(s)`);
-              return `<li style="display:flex;gap:.5rem;align-items:start;font-size:.78rem;
-                  background:var(--chantilly);border-radius:.6rem;padding:.5rem .65rem">
-                <span style="flex:1">
-                  <strong>${c.quantidade} cone(s)</strong> · ${itens}
-                  <span class="muted" style="display:block;font-size:.72rem;margin-top:.15rem">
-                    ${dataBrCurta(c.data_entrega) ? "entrega " + dataBrCurta(c.data_entrega) : "sem data"}
-                    ${dataBrCurta(c.data_pagamento) ? " · pago em " + dataBrCurta(c.data_pagamento)
-                                                     : " · pagamento pendente"}
-                    ${c.forma_pagamento ? " · " + esc(c.forma_pagamento) : ""}
-                    ${c.valor_centavos ? " · " + reais(c.valor_centavos) : ""}
-                  </span>
-                </span>
-                <button style="font-size:.72rem;font-weight:700;color:var(--cacau);text-decoration:underline"
-                  onclick="S.adminTab='pedidos';editarPedidoFicha('${c.id}')">editar</button>
-              </li>`;
-            }).join("")}
-          </ul>
-          ${compras.length > 5 ? `<button class="btn btn-ghost"
-            style="margin-top:.5rem;min-height:2rem;padding:.2rem .8rem;font-size:.74rem"
-            onclick="verTodosPedidos('${f.id}')">
-            ${expandido ? "Mostrar menos" : `Ver todos os ${compras.length} pedidos`}</button>` : ""}`}
-
-      ${f.vinculado_a ? "" : `
-      <p style="font-weight:700;font-size:.8rem;margin-top:1rem">Vincular a uma conta existente</p>
-      <p class="muted" style="font-size:.72rem">
-        Use quando a pessoa já criou conta com outro WhatsApp. Os cones do histórico viram carimbos.</p>
-      <div style="display:flex;gap:.4rem;margin-top:.4rem;flex-wrap:wrap">
-        <select id="vinc-${f.id}" class="field" style="flex:1;min-width:11rem;padding:.4rem .6rem">
-          <option value="">Escolha a conta...</option>
-          ${S.admin.clientes.map(c => `<option value="${c.id}">${esc(c.nome)}${c.setor?" — "+esc(c.setor):""}</option>`).join("")}
-        </select>
-        <button class="btn btn-primary" style="min-height:2.1rem;padding:.25rem .9rem;font-size:.75rem"
-          onclick="vincularFichaConta('${f.id}')">Vincular</button>
-      </div>`}
-    </div>`}
-  </div>`;
-}
 function render(){
   if (S.carregando) {
     document.getElementById("app").innerHTML = vCarregando();
